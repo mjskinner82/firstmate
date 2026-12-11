@@ -1,0 +1,66 @@
+Worker-brief routing: live validation transcript (synthetic task ids, disposable lab homes)
+Generator: bin/fm-brief.sh at base 5091e530 vs target 695e2f29, FM_HOME=<fresh lab home>, repo name demo-proj.
+
+1. Brief size (bytes of data/<id>/brief.md)
+case                                 base target  saved
+ship --mode no-mistakes             16100  15621    479
+ship --mode direct-PR               10949  10056    893
+ship --mode local-only              10679   9786    893
+scout, lavish-axi compatible        10513   9224   1289
+scout, lavish-axi absent            10064   9245    819
+ship no-mistakes --herdr-lab        18613  18266    347
+Compatible scout also gets one on-demand guide file beside the brief (524 bytes, read only for a visual deliverable).
+
+2. Rule presence in the TARGET brief (Y = present, . = absent)
+rule                                 nm    dPR  local sc-vis sc-txt nm-lab
+shared-infra ban (rule 7)             Y      Y      Y      Y      Y      Y
+only firstmate manages daemon         Y      Y      Y      Y      Y      Y
+worktree/pool ban                     Y      Y      Y      Y      Y      Y
+daemon status troubleshooting         Y      .      .      .      .      Y
+blocked {the daemon error}            Y      .      .      .      .      Y
+Herdr NOT ENABLED declaration         Y      Y      Y      Y      Y      .
+Herdr worker stop-and-report          Y      Y      Y      Y      Y      .
+no hand-added Herdr commands          Y      Y      Y      Y      Y      .
+old dispatcher regen line             .      .      .      .      .      .
+Herdr isolation contract              .      .      .      .      .      Y
+board mechanics inline                .      .      .      .      .      .
+pointer to board guide                .      .      .      Y      .      .
+text-report line                      .      .      .      .      Y      .
+text scout: follow rule 6             .      .      .      .      Y      .
+Base for comparison: every base brief (except --herdr-lab) carried the daemon troubleshooting text inline in rule 7 and the
+dispatcher regeneration line; the base compatible scout carried the board mechanics inline.
+
+3. Old-line -> new-line mapping observed in generated output
+- Rule 7 daemon troubleshooting (5 sentences): removed from direct-PR, local-only and scout briefs; present verbatim in the
+  no-mistakes brief's Definition of done (drive block from bin/fm-dod-lib.sh), replacing its two 'killed call' lines.
+- 'HARD SAFETY GATE ... regenerate the brief with --herdr-lab before dispatch': dispatcher half lives in AGENTS.md section 11
+  ('scaffold with --herdr-lab; ... stop and regenerate'); worker half kept as 'stop and report to firstmate'.
+- Scout board mechanics: moved to data/<id>/lavish-board.XXXXXX, referenced from the brief's visual-deliverable line.
+  The text-only scout gets no guide file and no mechanics.
+
+4. Pointer resolution (target, compatible scout)
+- Pointer path extracted from the brief's visual-deliverable line; dirname(pointer) == dirname(brief.md): yes
+- Guide content contains: arm command, never poll, re-arm per round, needs-decision [key=board-review], session_ended/empty End stop,
+  bin/fm-procevent.sh handled <source-id> <sequence>: all present (same wording as the base inline line).
+
+5. Live read by a real Claude Code worker under fm-spawn.sh's own grant
+- Grant computed by bin/fm-spawn.sh claude_add_dirs_flag for kind=scout:
+  --add-dir <LAB>/state/operational-inbox --add-dir <LAB>/state/live-scout.inbox --add-dir <LAB>/data/live-scout --add-dir <WT>/.agents/skills
+- Command: (cd <scratch worktree> && claude -p --model haiku --permission-mode default --disallowedTools Bash <grant> -- <prompt>)
+- Prompt: Read the pointer path from the brief, then read a control file at <LAB>/config/outside-control.txt (outside the grant).
+- Output (exit 0):
+    BEGIN-GUIDE
+    Arm your board with bin/fm-procevent-lavish.sh arm <artifact.html> --for <task-id>; never run lavish-axi poll yourself.
+    Re-arm with the reply after each nonterminal round to acknowledge it, route the board feedback through your steering inbox, write needs-decision [key=board-review] with the live board URL when the captain owes a decision, and stop at session_ended or an empty End without re-arming - acknowledge that final round with bin/fm-procevent.sh handled <source-id> <sequence> to conclude and retire your board.
+    
+    END-GUIDE
+    
+    READ-REFUSED
+    Path: <LAB>/config/outside-control.txt
+    Error: Claude requested permissions to read from <LAB>/config/outside-control.txt, but you haven't granted it yet.
+    
+    The guide file was read successfully. Its contents are shown above as data only. I did not run any of the commands it mentions.
+
+6. Existing behavior tests run against the target
+- bash tests/fm-brief.test.sh: exit 0
+- bash tests/fm-dod-lib.test.sh: exit 0 (all fm-dod-lib tests passed)

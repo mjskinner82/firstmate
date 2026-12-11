@@ -1,0 +1,479 @@
+{
+  "surface": "Real fm-brief.sh and fm-promote.sh with synthetic task records in disposable worktree-local FM_HOME; no workers or shared services launched.",
+  "oracle": "Required role routing and retained safety rules from author intent; complete emitted base contracts used to check preservation.",
+  "result": "pass",
+  "checks": [
+    {
+      "check": "Absent-capability PATH contains no lavish-axi",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: correct delivery contract",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: shared daemon administration ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: pool and sibling-slot ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: genuine infrastructure need stops and escalates",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: daemon troubleshooting routed only to no-mistakes",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes: Herdr work stops and reports without adding commands",
+      "result": "pass"
+    },
+    {
+      "check": "No-mistakes: all moved daemon diagnostics survive verbatim after whitespace normalization",
+      "result": "pass"
+    },
+    {
+      "check": "No-mistakes: timeout is not a daemon error and active run must be reattached",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: correct delivery contract",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: shared daemon administration ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: pool and sibling-slot ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: genuine infrastructure need stops and escalates",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: daemon troubleshooting routed only to no-mistakes",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: Herdr work stops and reports without adding commands",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR: ordinary fast-path instructions are smaller",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: correct delivery contract",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: shared daemon administration ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: pool and sibling-slot ban retained",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: genuine infrastructure need stops and escalates",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: daemon troubleshooting routed only to no-mistakes",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: Herdr work stops and reports without adding commands",
+      "result": "pass"
+    },
+    {
+      "check": "local-only: ordinary fast-path instructions are smaller",
+      "result": "pass"
+    },
+    {
+      "check": "Compatible scout: exact emitted guide path is a readable regular file beside the brief",
+      "result": "pass"
+    },
+    {
+      "check": "Compatible scout: complete former board mechanics retained in task-local guide",
+      "result": "pass"
+    },
+    {
+      "check": "Compatible scout: visual-only conditional pointer and no inline mechanics",
+      "result": "pass"
+    },
+    {
+      "check": "Compatible scout: no daemon troubleshooting but shared bans remain",
+      "result": "pass"
+    },
+    {
+      "check": "Text work with compatible Lavish: brief smaller without opening board guide",
+      "result": "pass"
+    },
+    {
+      "check": "Missing Lavish: real generator delivers text fallback and rule-6 escalation",
+      "result": "pass"
+    },
+    {
+      "check": "Missing Lavish: no board pointer, guide file, or inline board mechanics",
+      "result": "pass"
+    },
+    {
+      "check": "Missing Lavish: no daemon troubleshooting, shared bans and Herdr stop remain",
+      "result": "pass"
+    },
+    {
+      "check": "ship: explicit Herdr isolation contract unchanged",
+      "result": "pass"
+    },
+    {
+      "check": "ship: lifecycle task fill leaves mandatory worker stop and no-hand-edits contract intact",
+      "result": "pass"
+    },
+    {
+      "check": "scout: explicit Herdr isolation contract unchanged",
+      "result": "pass"
+    },
+    {
+      "check": "scout: lifecycle task fill leaves mandatory worker stop and no-hand-edits contract intact",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes promotion: persisted ship contract and metadata",
+      "result": "pass"
+    },
+    {
+      "check": "no-mistakes promotion: diagnostics only in no-mistakes, in both send and relaunch outputs",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR promotion: persisted ship contract and metadata",
+      "result": "pass"
+    },
+    {
+      "check": "direct-PR promotion: diagnostics only in no-mistakes, in both send and relaunch outputs",
+      "result": "pass"
+    },
+    {
+      "check": "local-only promotion: persisted ship contract and metadata",
+      "result": "pass"
+    },
+    {
+      "check": "local-only promotion: diagnostics only in no-mistakes, in both send and relaunch outputs",
+      "result": "pass"
+    },
+    {
+      "check": "Repeated scout scaffold: refuses without changing the brief or guide",
+      "result": "pass"
+    }
+  ],
+  "generated": [
+    {
+      "version": "base",
+      "task": "ship-no-mistakes",
+      "flags": [
+        "--mode",
+        "no-mistakes"
+      ],
+      "bytes": 16537
+    },
+    {
+      "version": "head",
+      "task": "ship-no-mistakes",
+      "flags": [
+        "--mode",
+        "no-mistakes"
+      ],
+      "bytes": 16022
+    },
+    {
+      "version": "base",
+      "task": "ship-direct-pr",
+      "flags": [
+        "--mode",
+        "direct-PR"
+      ],
+      "bytes": 11291
+    },
+    {
+      "version": "head",
+      "task": "ship-direct-pr",
+      "flags": [
+        "--mode",
+        "direct-PR"
+      ],
+      "bytes": 10366
+    },
+    {
+      "version": "base",
+      "task": "ship-local-only",
+      "flags": [
+        "--mode",
+        "local-only"
+      ],
+      "bytes": 11061
+    },
+    {
+      "version": "head",
+      "task": "ship-local-only",
+      "flags": [
+        "--mode",
+        "local-only"
+      ],
+      "bytes": 10136
+    },
+    {
+      "version": "base",
+      "task": "scout-board",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 10791
+    },
+    {
+      "version": "head",
+      "task": "scout-board",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9485
+    },
+    {
+      "version": "base",
+      "task": "scout-text",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 10326
+    },
+    {
+      "version": "head",
+      "task": "scout-text",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9466
+    },
+    {
+      "version": "base",
+      "task": "herdr-ship",
+      "flags": [
+        "--mode",
+        "local-only",
+        "--herdr-lab"
+      ],
+      "bytes": 13485
+    },
+    {
+      "version": "head",
+      "task": "herdr-ship",
+      "flags": [
+        "--mode",
+        "local-only",
+        "--herdr-lab"
+      ],
+      "bytes": 12678
+    },
+    {
+      "version": "head",
+      "task": "herdr-ship-unguarded",
+      "flags": [
+        "--mode",
+        "local-only"
+      ],
+      "bytes": 10196
+    },
+    {
+      "version": "base",
+      "task": "herdr-scout",
+      "flags": [
+        "--scout",
+        "--herdr-lab"
+      ],
+      "bytes": 13276
+    },
+    {
+      "version": "head",
+      "task": "herdr-scout",
+      "flags": [
+        "--scout",
+        "--herdr-lab"
+      ],
+      "bytes": 12088
+    },
+    {
+      "version": "head",
+      "task": "herdr-scout-unguarded",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9575
+    },
+    {
+      "version": "head",
+      "task": "promote-no-mistakes",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9557
+    },
+    {
+      "version": "head",
+      "task": "promote-direct-pr",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9539
+    },
+    {
+      "version": "head",
+      "task": "promote-local-only",
+      "flags": [
+        "--scout"
+      ],
+      "bytes": 9548
+    }
+  ],
+  "commands": [
+    {
+      "command": "bash <code-root>/bin/fm-lab-home.sh create <disposable-lab>/base",
+      "exit": 0,
+      "output": "<disposable-lab>/base\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-lab-home.sh create <disposable-lab>/head",
+      "exit": 0,
+      "output": "<disposable-lab>/head\n"
+    },
+    {
+      "command": "lavish-axi --version",
+      "exit": 0,
+      "output": "0.1.96\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-bootstrap.sh lavish-compatible",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh ship-no-mistakes sample-project --mode no-mistakes",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/ship-no-mistakes/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh ship-no-mistakes sample-project --mode no-mistakes",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/ship-no-mistakes/brief.md (ship, mode=no-mistakes; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh ship-direct-pr sample-project --mode direct-PR",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/ship-direct-pr/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh ship-direct-pr sample-project --mode direct-PR",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/ship-direct-pr/brief.md (ship, mode=direct-PR; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh ship-local-only sample-project --mode local-only",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/ship-local-only/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh ship-local-only sample-project --mode local-only",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/ship-local-only/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh scout-board sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/scout-board/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh scout-board sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/scout-board/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh scout-text sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/scout-text/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh scout-text sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/scout-text/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh herdr-ship sample-project --mode local-only --herdr-lab",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/herdr-ship/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh herdr-ship sample-project --mode local-only --herdr-lab",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/herdr-ship/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh herdr-ship-unguarded sample-project --mode local-only",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/herdr-ship-unguarded/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <disposable-lab>/baseline/bin/fm-brief.sh herdr-scout sample-project --scout --herdr-lab",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/base/data/herdr-scout/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh herdr-scout sample-project --scout --herdr-lab",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/herdr-scout/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh herdr-scout-unguarded sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/herdr-scout-unguarded/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh promote-no-mistakes sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/promote-no-mistakes/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-promote.sh promote-no-mistakes --mode no-mistakes --yolo off",
+      "exit": 0,
+      "output": "promoted promote-no-mistakes to ship mode=no-mistakes yolo=off (teardown protection restored)\nwrote ship instructions for mode=no-mistakes: <disposable-lab>/head/data/promote-no-mistakes/ship-instructions.md\nnext: FM_HOME=<disposable-lab>/head bin/fm-send.sh fm-promote-no-mistakes \"$(cat <disposable-lab>/head/data/promote-no-mistakes/ship-instructions.md)\"\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u25cf  WATCHER DOWN - SUPERVISION IS OFF\n\u25cf  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).\n\u25cf  This read-only session should report the lapse, not repair it.\n\u25cf  This is a supervision warning only; the guarded operation WILL still run.\n\u25cf  Watcher repair belongs to the session holding the fleet lock; do not drain, arm, or repair from this read-only session.\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh promote-direct-pr sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/promote-direct-pr/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-promote.sh promote-direct-pr --mode direct-PR --yolo off",
+      "exit": 0,
+      "output": "promoted promote-direct-pr to ship mode=direct-PR yolo=off (teardown protection restored)\nwrote ship instructions for mode=direct-PR: <disposable-lab>/head/data/promote-direct-pr/ship-instructions.md\nnext: FM_HOME=<disposable-lab>/head bin/fm-send.sh fm-promote-direct-pr \"$(cat <disposable-lab>/head/data/promote-direct-pr/ship-instructions.md)\"\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u25cf  WATCHER DOWN - SUPERVISION IS OFF\n\u25cf  2 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).\n\u25cf  This read-only session should report the lapse, not repair it.\n\u25cf  This is a supervision warning only; the guarded operation WILL still run.\n\u25cf  Watcher repair belongs to the session holding the fleet lock; do not drain, arm, or repair from this read-only session.\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh promote-local-only sample-project --scout",
+      "exit": 0,
+      "output": "scaffolded: <disposable-lab>/head/data/promote-local-only/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-promote.sh promote-local-only --mode local-only --yolo off",
+      "exit": 0,
+      "output": "promoted promote-local-only to ship mode=local-only yolo=off (teardown protection restored)\nwrote ship instructions for mode=local-only: <disposable-lab>/head/data/promote-local-only/ship-instructions.md\nnext: FM_HOME=<disposable-lab>/head bin/fm-send.sh fm-promote-local-only \"$(cat <disposable-lab>/head/data/promote-local-only/ship-instructions.md)\"\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\u25cf  WATCHER DOWN - SUPERVISION IS OFF\n\u25cf  3 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).\n\u25cf  This read-only session should report the lapse, not repair it.\n\u25cf  This is a supervision warning only; the guarded operation WILL still run.\n\u25cf  Watcher repair belongs to the session holding the fleet lock; do not drain, arm, or repair from this read-only session.\n\u25cf\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n"
+    },
+    {
+      "command": "bash <code-root>/bin/fm-brief.sh scout-board sample-project --scout",
+      "exit": 1,
+      "output": "error: <disposable-lab>/head/data/scout-board/brief.md already exists\n"
+    }
+  ]
+}
