@@ -1,0 +1,9 @@
+count: 4
+ready[4]{id,state,kind,repo,title}:
+  ready-long,queued,ship,startup-fixture,"Ready, with \"quotes\" and λ and \\slash complete title still readable complete tit\n... (truncated, 467 chars total - use show ready-long --full to see complete text)"
+  ready-short,queued,ship,startup-fixture,A short title - use show ready-short --full to see complete text
+  ready-extra,queued,ship,startup-fixture,Another dispatchable task
+  ready-overflow,queued,ship,startup-fixture,This ready row is outside the bound
+ready_public_followups: 0 delivery-ready obligations
+help[1]:
+  - Run `tasks-axi start <id>` to dispatch one of these

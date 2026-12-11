@@ -1,0 +1,39 @@
+flight-long: footer show --full retrieves the exact seeded title
+flight-long: truncation marker and original character count remain
+flight-long: generated per-row title hint is removed
+held-long: footer show --full retrieves the exact seeded title
+held-long: truncation marker and original character count remain
+held-long: generated per-row title hint is removed
+blocked-long: footer show --full retrieves the exact seeded title
+blocked-long: truncation marker and original character count remain
+blocked-long: generated per-row title hint is removed
+ready-long: footer show --full retrieves the exact seeded title
+ready-long: truncation marker and original character count remain
+ready-long: generated per-row title hint is removed
+ready-short: footer show --full retrieves the exact seeded title
+Natural help-like short title remains unchanged
+Help-like hold reason remains unchanged
+Blocked task retains its dependency
+Only ready rows are bounded and the exact omitted count is disclosed
+Done tasks and full bodies remain outside the digest
+One shared title/body lookup footer serves all groups
+One read-once contract precedes the fleet output
+Duplicate generic closing reminder is absent
+Normal startup retains supervision ownership guidance
+Startup records completion independently of the removed prose
+Manual backlog rendering shares the title/body lookup footer
+Manual rendering retains every in-flight, held, and blocked task
+Manual digest omits completed rows and bodies
+Context re-emission retains its pointer and supervision follow-up
+Context re-emission stays below the hook output cap without the generic reminder
+Failed lock publication emits an explicit read-only refusal and mutation ban
+Lock-refused startup leaves the synthetic wake queue untouched
+Lock-refused startup launches no deferred network worker
+Read-only digest retains the shared footer without the generic reminder
+Stored away posture retains its daemon ownership next step
+away: duplicate generic reminder is absent
+Stored quiet posture retains its daemon ownership and explicit-only exit rule
+quiet: duplicate generic reminder is absent
+Stored Relay cadence retains its supervision next step
+relay: duplicate generic reminder is absent
+All recorded live scenarios passed.

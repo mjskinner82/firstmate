@@ -1,0 +1,21 @@
+task:
+  id: blocked-long
+  title: "Blocked, with \"quotes\" and café retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency BLOCKED-END"
+  state: queued
+  blocked: yes
+  blocked_by: flight-long
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: "blocked-by:flight-long"
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+help[2]:
+  - Run `tasks-axi unblock blocked-long --by <other>` to clear a blocker
+  - Run `tasks-axi start blocked-long` to move it to in flight

@@ -1,0 +1,10 @@
+ok - the read-once contract is stated once, ahead of the sources it governs
+ok - compatible tasks-axi backlog rendering drops done rows and keeps every in-flight, held, and blocked row
+ok - the startup backlog bound cuts only dispatchable queued rows and discloses the remainder exactly
+ok - manual backlog rendering drops done rows, keeps every held or blocked title line, and bounds the rest
+ok - unavailable or incompatible tasks-axi falls back to compact manual backlog rendering
+ok - a lock refusal prints a loud read-only banner, skips every mutating step, and still completes the digest
+ok - session start emits X-mode cadence guidance in the harness supervision block
+ok - next step delegates watcher ownership to the AFK daemon
+ok - next step delegates watcher ownership to the daemon in quiet mode, distinctly from away mode
+ok - --reemit stays under the hook output cap, keeps the safety lines inline, and points to each bulky section

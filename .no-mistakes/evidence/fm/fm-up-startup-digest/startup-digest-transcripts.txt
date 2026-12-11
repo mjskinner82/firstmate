@@ -1,0 +1,1071 @@
+Real Firstmate CLI and tasks-axi 0.2.6, using a disposable marked lab home and synthetic tasks. No Herdr, watcher, daemon, or Relay connection was started.
+
+===== tasks-axi-raw-flight.txt =====
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  flight-long,in_flight,ship,startup-fixture,"In flight, with \"quotes\" and λ and \\slash retain recovery identity retain recove\n... (truncated, 402 chars total - use show flight-long --full to see complete text)",none,"-","-"
+help[1]:
+  - Run `tasks-axi show <id>` for full notes on a task
+
+
+===== digest-tasks-axi.txt =====
+
+================================================================================
+SESSION START - {run-worktree}/.nm-startup-live/home
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Current state:
+- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.
+- Away/quiet mode: inactive.
+- X mode: inactive; use the default watcher cadence.
+- Ordinary wake: take the next foreground bin/fm-watch-checkpoint.sh checkpoint as directed below.
+
+Mode: Codex foreground checkpoint.
+
+When this session owns supervision and away mode is not active:
+1. Drain first with `bin/fm-wake-drain.sh`.
+   After handling all emitted wakes and reconciling open decisions and unread status lines, run the exact `--ack-through` command printed as `WAKE_ACK_REQUIRED`; until then the work remains durable for idempotent re-handling after interruption.
+2. Source `{run-worktree}/.nm-startup-live/home/config/x-mode.env` first when Relay is active.
+3. First cycle: run one foreground watcher checkpoint with `bin/fm-watch-checkpoint.sh --seconds "${FM_CODEX_WATCH_CHECKPOINT:-180}"`.
+4. Ordinary wake: if the command prints `signal:`, `stale:`, `check:`, or `heartbeat`, drain queued wakes, handle that wake, then start the next checkpoint.
+5. If the command prints `checkpoint:` or exits 124 with no wake, drain queued wakes anyway, process any queued user message now visible to Codex, then start the next checkpoint.
+6. Never use shell `&` or Codex background tasks for firstmate watcher supervision.
+7. Do not run `bin/fm-watch-arm.sh` as Codex's normal supervision command.
+   If it is ever shelled anyway, a backgrounded, piped, or bundled anti-pattern is denied automatically by the PreToolUse seatbelt (`bin/fm-arm-pretool-check.sh`) registered in `.codex/hooks.json`.
+8. Failure or missing cycle only: drain queued wakes, inspect the failure, then start a fresh foreground checkpoint.
+
+Codex cannot reason while a foreground tool call is running.
+The bounded checkpoint returns control regularly so user messages and queued wakes can be handled without relying on background-task wake semantics.
+
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+Everything below is printed in full for this session start: every state/*.meta,
+a compact data/backlog.md listing, a bounded tail of every state/*.status,
+data/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,
+and data/learnings.md.
+Do NOT re-read any of them after reading this digest, and do NOT bulk-read
+data/backlog.md or state/*.status: re-reading everything defeats the entire
+point of this command.
+
+Go to a source directly only when:
+  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),
+  - its contents looked unparseable or corrupt,
+  - an individual full status log is needed for older wake-event history, or a
+    status line was capped and its tail matters (each task's full log path is
+    printed with its tail),
+  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),
+  - the backlog listing disclosed omitted queued items and this turn needs them,
+  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this
+    turn needs their verdict (bin/fm-startup-network.sh report),
+  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in
+    which case that stage's sources were never emitted and must be reconciled.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 3; task bodies omitted)
+
+in flight:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  flight-long,in_flight,ship,startup-fixture,"In flight, with \"quotes\" and λ and \\slash retain recovery identity retain recove\n... (truncated, 402 chars total)",none,"-","-"
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  held-long,queued,ship,startup-fixture,"Held, with \"quotes\" and 日本語 retain title and hold retain title and hold retain t\n... (truncated, 344 chars total)",none,captain,Decide after reviewing - use show held-long --full to see complete text
+
+blocked queued:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  blocked-long,queued,ship,startup-fixture,"Blocked, with \"quotes\" and café retain dependency retain dependency retain depen\n... (truncated, 367 chars total)",flight-long,"-","-"
+
+ready queued (dispatchable now):
+count: 4
+ready[4]{id,state,kind,repo,title}:
+  ready-long,queued,ship,startup-fixture,"Ready, with \"quotes\" and λ and \\slash complete title still readable complete tit\n... (truncated, 467 chars total)"
+  ready-short,queued,ship,startup-fixture,A short title - use show ready-short --full to see complete text
+  ready-extra,queued,ship,startup-fixture,Another dispatchable task
+ready_public_followups: 0 delivery-ready obligations
+(shown 3 of 4 ready queued item(s))
+(1 more queued - bin/fm-tasks-axi.sh ready)
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+
+--- flight-long ---
+project=startup-fixture
+kind=ship
+delivery_mode=local-only
+worktree={run-worktree}/.nm-startup-live/home/projects/startup-fixture
+endpoint: unknown (no window recorded)
+status tail (last 5 line(s), each capped at 220 characters, wake-EVENT history, not current state; full log: {run-worktree}/.nm-startup-live/home/state/flight-long.status):
+2026-12-10T00:00:00Z working: synthetic recovery event
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 1s: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.
+NEEDS_GH_AUTH
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'codex'.
+This script never starts supervision itself.
+
+
+
+===== full-title-flight-long.txt =====
+task:
+  id: flight-long
+  title: "In flight, with \"quotes\" and λ and \\slash retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity FLIGHT-END"
+  state: in_flight
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: none
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+
+
+===== full-title-held-long.txt =====
+task:
+  id: held-long
+  title: "Held, with \"quotes\" and 日本語 retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold HELD-END"
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: yes
+  hold_reason: Decide after reviewing - use show held-long --full to see complete text
+  hold_kind: captain
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: none
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+
+
+===== full-title-blocked-long.txt =====
+task:
+  id: blocked-long
+  title: "Blocked, with \"quotes\" and café retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency BLOCKED-END"
+  state: queued
+  blocked: yes
+  blocked_by: flight-long
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: "blocked-by:flight-long"
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+help[2]:
+  - Run `tasks-axi unblock blocked-long --by <other>` to clear a blocker
+  - Run `tasks-axi start blocked-long` to move it to in flight
+
+
+===== full-title-ready-long.txt =====
+task:
+  id: ready-long
+  title: "Ready, with \"quotes\" and λ and \\slash complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable READY-END"
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: none
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+
+
+===== full-title-ready-short.txt =====
+task:
+  id: ready-short
+  title: A short title - use show ready-short --full to see complete text
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: none
+  links: none
+  body: Synthetic private body that the compact digest must omit.
+
+
+===== digest-manual.txt =====
+
+================================================================================
+SESSION START - {run-worktree}/.nm-startup-live/home
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Current state:
+- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.
+- Away/quiet mode: inactive.
+- X mode: inactive; use the default watcher cadence.
+- Ordinary wake: take the next foreground bin/fm-watch-checkpoint.sh checkpoint as directed below.
+
+Mode: Codex foreground checkpoint.
+
+When this session owns supervision and away mode is not active:
+1. Drain first with `bin/fm-wake-drain.sh`.
+   After handling all emitted wakes and reconciling open decisions and unread status lines, run the exact `--ack-through` command printed as `WAKE_ACK_REQUIRED`; until then the work remains durable for idempotent re-handling after interruption.
+2. Source `{run-worktree}/.nm-startup-live/home/config/x-mode.env` first when Relay is active.
+3. First cycle: run one foreground watcher checkpoint with `bin/fm-watch-checkpoint.sh --seconds "${FM_CODEX_WATCH_CHECKPOINT:-180}"`.
+4. Ordinary wake: if the command prints `signal:`, `stale:`, `check:`, or `heartbeat`, drain queued wakes, handle that wake, then start the next checkpoint.
+5. If the command prints `checkpoint:` or exits 124 with no wake, drain queued wakes anyway, process any queued user message now visible to Codex, then start the next checkpoint.
+6. Never use shell `&` or Codex background tasks for firstmate watcher supervision.
+7. Do not run `bin/fm-watch-arm.sh` as Codex's normal supervision command.
+   If it is ever shelled anyway, a backgrounded, piped, or bundled anti-pattern is denied automatically by the PreToolUse seatbelt (`bin/fm-arm-pretool-check.sh`) registered in `.codex/hooks.json`.
+8. Failure or missing cycle only: drain queued wakes, inspect the failure, then start a fresh foreground checkpoint.
+
+Codex cannot reason while a foreground tool call is running.
+The bounded checkpoint returns control regularly so user messages and queued wakes can be handled without relying on background-task wake semantics.
+
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+Everything below is printed in full for this session start: every state/*.meta,
+a compact data/backlog.md listing, a bounded tail of every state/*.status,
+data/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,
+and data/learnings.md.
+Do NOT re-read any of them after reading this digest, and do NOT bulk-read
+data/backlog.md or state/*.status: re-reading everything defeats the entire
+point of this command.
+
+Go to a source directly only when:
+  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),
+  - its contents looked unparseable or corrupt,
+  - an individual full status log is needed for older wake-event history, or a
+    status line was capped and its tail matters (each task's full log path is
+    printed with its tail),
+  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),
+  - the backlog listing disclosed omitted queued items and this turn needs them,
+  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this
+    turn needs their verdict (bin/fm-startup-network.sh report),
+  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in
+    which case that stage's sources were never emitted and must be reconciled.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+compact backlog listing (manual backend; done rows omitted; every in-flight, held, and blocked title line kept; other queued bounded to 3; indented task bodies omitted)
+## In flight
+- [ ] flight-long - In flight, with "quotes" and λ and \slash retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity retain recovery identity FLIGHT-END (repo: startup-fixture) (kind: ship) (since 2026-12-10)
+## Queued
+- [ ] held-long - Held, with "quotes" and 日本語 retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold retain title and hold HELD-END (repo: startup-fixture) (kind: ship) (since 2026-12-10) (hold: Decide after reviewing - use show held-long --full to see complete text) (hold-kind: captain)
+- [ ] blocked-long - Blocked, with "quotes" and café retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency retain dependency BLOCKED-END blocked-by: flight-long (repo: startup-fixture) (kind: ship) (since 2026-12-10)
+- [ ] ready-long - Ready, with "quotes" and λ and \slash complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable complete title still readable READY-END (repo: startup-fixture) (kind: ship) (since 2026-12-10)
+- [ ] ready-short - A short title - use show ready-short --full to see complete text (repo: startup-fixture) (kind: ship) (since 2026-12-10)
+- [ ] ready-extra - Another dispatchable task (repo: startup-fixture) (kind: ship) (since 2026-12-10)
+(shown 1 in-flight, 2 held or blocked queued, 3 of 4 other queued title line(s); 1 done row(s) omitted)
+(1 more queued - raise FM_SESSION_START_QUEUED_LIMIT or read data/backlog.md for the rest)
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+
+--- flight-long ---
+project=startup-fixture
+kind=ship
+delivery_mode=local-only
+worktree={run-worktree}/.nm-startup-live/home/projects/startup-fixture
+endpoint: unknown (no window recorded)
+status tail (last 5 line(s), each capped at 220 characters, wake-EVENT history, not current state; full log: {run-worktree}/.nm-startup-live/home/state/flight-long.status):
+2026-12-10T00:00:00Z working: synthetic recovery event
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+IN PROGRESS - the deferred network checks have not finished yet.
+NOT yet confirmed: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.
+Started 1s ago, bounded at 15s.
+Only a FAILED or otherwise actionable result arrives as a `check: startup-network` wake; a clean success stays silent.
+The durable result is readable on demand with {run-worktree}/bin/fm-startup-network.sh report; until it finishes, treat none of it as confirmed.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'codex'.
+This script never starts supervision itself.
+
+
+
+===== digest-reemit.txt =====
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - {run-worktree}/.nm-startup-live/home
+================================================================================
+This session already took the helm at its own startup and has only lost its
+context. Lock ownership is re-verified and the durable records below are
+reprinted or pointed to, but the sweeps startup already reconciled - project clone refresh,
+secondmate convergence and liveness, pending remote handoff
+retry, X-mode artifact writes, and stale Herdr child cleanup - are NOT repeated.
+Queued wakes ARE still drained: they arrived after startup and are this turn work.
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+1796957833	1	check	startup-network	check: startup-network: deferred startup network checks finished (done); read them with {run-worktree}/bin/fm-startup-network.sh report
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 1963.1796957833.t06Ivn
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Not reprinted in a context re-emit; print them before arming, repairing, or ending a
+turn with work under way: FM_HOME={run-worktree}/.nm-startup-live/home {run-worktree}/bin/fm-supervision-instructions.sh --harness codex --read-only 0 --afk 0 --afk-mode away --x-mode 0
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+This context re-emit prints the lock, wake queue, away posture, and network
+checks in full, and every bulky section below as a one-line pointer to its file.
+Read a pointed file only when this turn needs that section, never all of them
+at once, and do NOT bulk-read data/backlog.md or state/*.status.
+If a STARTUP TRUNCATED banner names a stage, that stage never ran: reconcile it.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.nm-startup-live/home/data/backlog.md (or bin/fm-tasks-axi.sh list) when this turn needs the backlog
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+Per task, only its endpoint is reprinted in a context re-emit. Its fields are in
+{run-worktree}/.nm-startup-live/home/state/<id>.meta and its wake-EVENT history in <id>.status (bin/fm-crew-state.sh <id>
+owns current state); read one only when this turn needs it.
+
+--- flight-long ---
+endpoint: unknown (no window recorded)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+Only ids are reprinted in a context re-emit; each log is {run-worktree}/.nm-startup-live/home/state/<id>.status.
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 1s: GitHub authentication.
+NEEDS_GH_AUTH
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Print the supervision instructions with the command in the
+SUPERVISION OPERATING INSTRUCTIONS section above, then follow them for harness 'codex'.
+This script never starts supervision itself.
+
+
+
+===== digest-readonly.txt =====
+
+================================================================================
+SESSION START - {run-worktree}/.nm-startup-live/home
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+error: session lock is not a regular file; operate read-only until resolved
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  READ-ONLY SESSION - FLEET LOCK OWNERSHIP WAS NOT VERIFIED
+●  error: session lock is not a regular file; operate read-only until resolved
+●  Skipping every mutating step: stale Herdr child cleanup,
+●  secondmate convergence, secondmate liveness, pending remote handoff retry,
+●  X-mode artifacts, fleet sync, and wake-queue drain. Detect-only bootstrap
+●  diagnostics and the rest of this read-only-safe digest still ran below.
+●  Operate read-only until this resolves - do not spawn, steer, merge, or
+●  otherwise mutate fleet state from this session.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+skipped (read-only session) - 1 record(s) remain queued because this session lacks verified fleet-lock ownership.
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+WARNING: queued wakes pending - left untouched because this session lacks verified fleet-lock ownership.
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Current state:
+- Lock: read-only; do not drain, arm, spawn, steer, merge, or repair fleet state here.
+- Away/quiet mode: inactive.
+- X mode: inactive; use the default watcher cadence.
+- Ordinary wake: take the next foreground bin/fm-watch-checkpoint.sh checkpoint as directed below.
+
+Mode: Codex foreground checkpoint.
+
+When this session owns supervision and away mode is not active:
+1. Drain first with `bin/fm-wake-drain.sh`.
+   After handling all emitted wakes and reconciling open decisions and unread status lines, run the exact `--ack-through` command printed as `WAKE_ACK_REQUIRED`; until then the work remains durable for idempotent re-handling after interruption.
+2. Source `{run-worktree}/.nm-startup-live/home/config/x-mode.env` first when Relay is active.
+3. First cycle: run one foreground watcher checkpoint with `bin/fm-watch-checkpoint.sh --seconds "${FM_CODEX_WATCH_CHECKPOINT:-180}"`.
+4. Ordinary wake: if the command prints `signal:`, `stale:`, `check:`, or `heartbeat`, drain queued wakes, handle that wake, then start the next checkpoint.
+5. If the command prints `checkpoint:` or exits 124 with no wake, drain queued wakes anyway, process any queued user message now visible to Codex, then start the next checkpoint.
+6. Never use shell `&` or Codex background tasks for firstmate watcher supervision.
+7. Do not run `bin/fm-watch-arm.sh` as Codex's normal supervision command.
+   If it is ever shelled anyway, a backgrounded, piped, or bundled anti-pattern is denied automatically by the PreToolUse seatbelt (`bin/fm-arm-pretool-check.sh`) registered in `.codex/hooks.json`.
+8. Failure or missing cycle only: drain queued wakes, inspect the failure, then start a fresh foreground checkpoint.
+
+Codex cannot reason while a foreground tool call is running.
+The bounded checkpoint returns control regularly so user messages and queued wakes can be handled without relying on background-task wake semantics.
+
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+Everything below is printed in full for this session start: every state/*.meta,
+a compact data/backlog.md listing, a bounded tail of every state/*.status,
+data/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,
+and data/learnings.md.
+Do NOT re-read any of them after reading this digest, and do NOT bulk-read
+data/backlog.md or state/*.status: re-reading everything defeats the entire
+point of this command.
+
+Go to a source directly only when:
+  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),
+  - its contents looked unparseable or corrupt,
+  - an individual full status log is needed for older wake-event history, or a
+    status line was capped and its tail matters (each task's full log path is
+    printed with its tail),
+  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),
+  - the backlog listing disclosed omitted queued items and this turn needs them,
+  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this
+    turn needs their verdict (bin/fm-startup-network.sh report),
+  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in
+    which case that stage's sources were never emitted and must be reconciled.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 3; task bodies omitted)
+
+in flight:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  flight-long,in_flight,ship,startup-fixture,"In flight, with \"quotes\" and λ and \\slash retain recovery identity retain recove\n... (truncated, 402 chars total)",none,"-","-"
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  held-long,queued,ship,startup-fixture,"Held, with \"quotes\" and 日本語 retain title and hold retain title and hold retain t\n... (truncated, 344 chars total)",none,captain,Decide after reviewing - use show held-long --full to see complete text
+
+blocked queued:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  blocked-long,queued,ship,startup-fixture,"Blocked, with \"quotes\" and café retain dependency retain dependency retain depen\n... (truncated, 367 chars total)",flight-long,"-","-"
+
+ready queued (dispatchable now):
+count: 4
+ready[4]{id,state,kind,repo,title}:
+  ready-long,queued,ship,startup-fixture,"Ready, with \"quotes\" and λ and \\slash complete title still readable complete tit\n... (truncated, 467 chars total)"
+  ready-short,queued,ship,startup-fixture,A short title - use show ready-short --full to see complete text
+  ready-extra,queued,ship,startup-fixture,Another dispatchable task
+ready_public_followups: 0 delivery-ready obligations
+(shown 3 of 4 ready queued item(s))
+(1 more queued - bin/fm-tasks-axi.sh ready)
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+
+--- flight-long ---
+project=startup-fixture
+kind=ship
+delivery_mode=local-only
+worktree={run-worktree}/.nm-startup-live/home/projects/startup-fixture
+endpoint: unknown (no window recorded)
+status tail (last 5 line(s), each capped at 220 characters, wake-EVENT history, not current state; full log: {run-worktree}/.nm-startup-live/home/state/flight-long.status):
+2026-12-10T00:00:00Z working: synthetic recovery event
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+skipped (read-only session) - GitHub authentication, project clone refresh,
+secondmate liveness and convergence, and pending handoff delivery were not run.
+They need the fleet lock, and this session must not spawn, steer, or merge, so it
+has no action they would gate. The session holding the lock runs them.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+This session did not acquire the fleet lock. Stay read-only: do not arm,
+drain, spawn, steer, merge, or repair fleet state from here. Only a session
+with verified fleet-lock ownership may perform mutable follow-up.
+
+
+
+===== digest-away.txt =====
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - {run-worktree}/.nm-startup-live/home
+================================================================================
+This session already took the helm at its own startup and has only lost its
+context. Lock ownership is re-verified and the durable records below are
+reprinted or pointed to, but the sweeps startup already reconciled - project clone refresh,
+secondmate convergence and liveness, pending remote handoff
+retry, X-mode artifact writes, and stale Herdr child cleanup - are NOT repeated.
+Queued wakes ARE still drained: they arrived after startup and are this turn work.
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 0 --recovery-generation 1963.1796957833.t06Ivn
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Not reprinted in a context re-emit; print them before arming, repairing, or ending a
+turn with work under way: FM_HOME={run-worktree}/.nm-startup-live/home {run-worktree}/bin/fm-supervision-instructions.sh --harness codex --read-only 0 --afk 1 --afk-mode away --x-mode 0
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+This context re-emit prints the lock, wake queue, away posture, and network
+checks in full, and every bulky section below as a one-line pointer to its file.
+Read a pointed file only when this turn needs that section, never all of them
+at once, and do NOT bulk-read data/backlog.md or state/*.status.
+If a STARTUP TRUNCATED banner names a stage, that stage never ran: reconcile it.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.nm-startup-live/home/data/backlog.md (or bin/fm-tasks-axi.sh list) when this turn needs the backlog
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+Per task, only its endpoint is reprinted in a context re-emit. Its fields are in
+{run-worktree}/.nm-startup-live/home/state/<id>.meta and its wake-EVENT history in <id>.status (bin/fm-crew-state.sh <id>
+owns current state); read one only when this turn needs it.
+
+--- flight-long ---
+endpoint: unknown (no window recorded)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+Only ids are reprinted in a context re-emit; each log is {run-worktree}/.nm-startup-live/home/state/<id>.status.
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+present - away-mode supervision is active; the daemon owns the watcher (legacy flag with no posture record).
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 1s: GitHub authentication.
+NEEDS_GH_AUTH
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Away mode is active. Print the supervision instructions with the command in the
+SUPERVISION OPERATING INSTRUCTIONS section above, then follow them:
+load /afk and ensure the daemon is running, because the daemon owns watcher
+supervision.
+
+
+
+===== digest-quiet.txt =====
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - {run-worktree}/.nm-startup-live/home
+================================================================================
+This session already took the helm at its own startup and has only lost its
+context. Lock ownership is re-verified and the durable records below are
+reprinted or pointed to, but the sweeps startup already reconciled - project clone refresh,
+secondmate convergence and liveness, pending remote handoff
+retry, X-mode artifact writes, and stale Herdr child cleanup - are NOT repeated.
+Queued wakes ARE still drained: they arrived after startup and are this turn work.
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 0 --recovery-generation 1963.1796957833.t06Ivn
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Not reprinted in a context re-emit; print them before arming, repairing, or ending a
+turn with work under way: FM_HOME={run-worktree}/.nm-startup-live/home {run-worktree}/bin/fm-supervision-instructions.sh --harness codex --read-only 0 --afk 1 --afk-mode quiet --x-mode 0
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+This context re-emit prints the lock, wake queue, away posture, and network
+checks in full, and every bulky section below as a one-line pointer to its file.
+Read a pointed file only when this turn needs that section, never all of them
+at once, and do NOT bulk-read data/backlog.md or state/*.status.
+If a STARTUP TRUNCATED banner names a stage, that stage never ran: reconcile it.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.nm-startup-live/home/data/backlog.md (or bin/fm-tasks-axi.sh list) when this turn needs the backlog
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+Per task, only its endpoint is reprinted in a context re-emit. Its fields are in
+{run-worktree}/.nm-startup-live/home/state/<id>.meta and its wake-EVENT history in <id>.status (bin/fm-crew-state.sh <id>
+owns current state); read one only when this turn needs it.
+
+--- flight-long ---
+endpoint: unknown (no window recorded)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+Only ids are reprinted in a context re-emit; each log is {run-worktree}/.nm-startup-live/home/state/<id>.status.
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+present - quiet-mode supervision is active; the daemon owns the watcher, only an explicit /quiet off exits it (legacy flag with no posture record).
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 0s: GitHub authentication.
+NEEDS_GH_AUTH
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Quiet mode is active. Print the supervision instructions with the command in the
+SUPERVISION OPERATING INSTRUCTIONS section above, then follow them:
+load /quiet and ensure the daemon is running, because the daemon owns
+watcher supervision. Ordinary captain chat does not exit it; only an
+explicit /quiet off does.
+
+
+
+===== digest-relay.txt =====
+RE-EMIT CUE: this re-emit prints each bulky section as a pointer to its file, so it
+stays small. Read a pointed file only when this turn needs that section. If the harness
+still saved this output to a file, read that file through its WAKE QUEUE section first.
+
+================================================================================
+SESSION START (CONTEXT RE-EMIT) - {run-worktree}/.nm-startup-live/home
+================================================================================
+This session already took the helm at its own startup and has only lost its
+context. Lock ownership is re-verified and the durable records below are
+reprinted or pointed to, but the sweeps startup already reconciled - project clone refresh,
+secondmate convergence and liveness, pending remote handoff
+retry, X-mode artifact writes, and stale Herdr child cleanup - are NOT repeated.
+Queued wakes ARE still drained: they arrived after startup and are this turn work.
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 23665
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+(silent - all good)
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 0 --recovery-generation 1963.1796957833.t06Ivn
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+
+================================================================================
+SUPERVISION OPERATING INSTRUCTIONS - primary harness: codex
+================================================================================
+Not reprinted in a context re-emit; print them before arming, repairing, or ending a
+turn with work under way: FM_HOME={run-worktree}/.nm-startup-live/home {run-worktree}/bin/fm-supervision-instructions.sh --harness codex --read-only 0 --afk 0 --afk-mode away --x-mode 1
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+This context re-emit prints the lock, wake queue, away posture, and network
+checks in full, and every bulky section below as a one-line pointer to its file.
+Read a pointed file only when this turn needs that section, never all of them
+at once, and do NOT bulk-read data/backlog.md or state/*.status.
+If a STARTUP TRUNCATED banner names a stage, that stage never ran: reconcile it.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+not reprinted in a context re-emit; read {run-worktree}/.nm-startup-live/home/data/backlog.md (or bin/fm-tasks-axi.sh list) when this turn needs the backlog
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+Per task, only its endpoint is reprinted in a context re-emit. Its fields are in
+{run-worktree}/.nm-startup-live/home/state/<id>.meta and its wake-EVENT history in <id>.status (bin/fm-crew-state.sh <id>
+owns current state); read one only when this turn needs it.
+
+--- flight-long ---
+endpoint: unknown (no window recorded)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+Only ids are reprinted in a context re-emit; each log is {run-worktree}/.nm-startup-live/home/state/<id>.status.
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 0s: GitHub authentication.
+NEEDS_GH_AUTH
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Print the supervision instructions with the command in the
+SUPERVISION OPERATING INSTRUCTIONS section above, then follow them for harness 'codex'.
+X mode is active, so the emitted block's cadence instruction applies.
+This script never starts supervision itself.
+
+
+

@@ -1,0 +1,17 @@
+{
+  "startup_network": {
+    "state": "done",
+    "pid": "22033",
+    "started": "1796957843",
+    "finished": "1796957843",
+    "rc": "0",
+    "locked": "0",
+    "phases": "probe",
+    "generation": "1796957843.21942.20909",
+    "lock_pid": "23665",
+    "report_published": "1"
+  },
+  "remaining_owned_processes": [],
+  "live_driver_exit_code": 0,
+  "focused_regression_exit_code": 0
+}

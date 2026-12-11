@@ -1,0 +1,18 @@
+task:
+  id: ready-short
+  title: A short title - use show ready-short --full to see complete text
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: ship
+  repo: startup-fixture
+  priority: "-"
+  created: 2026-12-10
+  closed: "-"
+  deps: none
+  links: none
+  body: Synthetic private body that the compact digest must omit.

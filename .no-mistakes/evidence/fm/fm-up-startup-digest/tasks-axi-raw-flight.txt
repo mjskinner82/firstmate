@@ -1,0 +1,5 @@
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  flight-long,in_flight,ship,startup-fixture,"In flight, with \"quotes\" and λ and \\slash retain recovery identity retain recove\n... (truncated, 402 chars total - use show flight-long --full to see complete text)",none,"-","-"
+help[1]:
+  - Run `tasks-axi show <id>` for full notes on a task

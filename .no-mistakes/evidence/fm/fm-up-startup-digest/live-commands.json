@@ -1,0 +1,127 @@
+[
+  {
+    "command": [
+      "bin/fm-tasks-axi.sh",
+      "show",
+      "flight-long",
+      "--full"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-tasks-axi.sh",
+      "show",
+      "held-long",
+      "--full"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-tasks-axi.sh",
+      "show",
+      "blocked-long",
+      "--full"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-tasks-axi.sh",
+      "show",
+      "ready-long",
+      "--full"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-tasks-axi.sh",
+      "show",
+      "ready-short",
+      "--full"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-startup-network.sh",
+      "wait",
+      "30"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh",
+      "--reemit"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-startup-network.sh",
+      "wait",
+      "30"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh",
+      "--reemit"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-startup-network.sh",
+      "wait",
+      "30"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh",
+      "--reemit"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-startup-network.sh",
+      "wait",
+      "30"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-session-start.sh",
+      "--reemit"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "bin/fm-startup-network.sh",
+      "wait",
+      "30"
+    ],
+    "exit_code": 0
+  }
+]
