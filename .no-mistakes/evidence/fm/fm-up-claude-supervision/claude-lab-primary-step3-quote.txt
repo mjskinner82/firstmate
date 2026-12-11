@@ -1,0 +1,10 @@
+⏺ Captain, here is the step of the Claude supervision protocol that covers the auto-arm FAILED notice, verbatim:
+  ▎ 3. On the one firstmate watcher auto-arm FAILED notice, drain and inspect the failure.
+  ▎    If the hook fails to claim the home or exhausts recovery, follow the emitted repair guidance and inspect hook registration and watcher startup before ending the turn.
+  I then followed the supervision instructions for this lab session:
+  - Session start: I ran it once, since its summary was not already in this session. It showed no notifications waiting, no work under way and no open decisions.
+  - Startup checks: the background checks, including GitHub sign-in, finished with no problems.
+  - Monitoring: it is not running yet, and no auto-arm FAILED notice has appeared, so step 3 did not apply. The protocol leaves starting it to the automatic step at the end of this turn, so I did not
+    start it myself.
+  - Files: I edited none; the session start wrote only its own runtime records in the temporary lab home.
+✻ Crunched for 40s · done 7:44 PM

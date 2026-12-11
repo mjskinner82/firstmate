@@ -1,0 +1,19 @@
+Old-line -> new-line/owner mapping, base 5091e530 -> target 761eb06d.
+Only docs/supervision-protocols/claude.md changes; referred mechanism owners already exist.
+
+Old 1 -> new 1: Claude Stop-hook ownership mode.
+Old 3 -> new 3: owning-session and inactive-away condition.
+Old 4-5 -> new 5-8: drain, handle/reconcile, exact acknowledgement and interruption durability. OPEN DECISIONS/UNREAD STATUS remain explicit; RECORD DIVERGENCE and generation binding restate AGENTS.md section 8 and watcher-continuity.md per-actor acknowledgement.
+Old 6-8 -> new 5,11,16 and watcher-continuity.md:87-97 (Claude Stop hook): Stop/StopFailure owner, single home-scoped owner, tokenless arm, exit-2 actionable delivery.
+Old 9-11 -> new 5-11: wake drain, no model routine arm, attach-only does not invent a wake.
+Old 12-14 -> new 11,13-14 and watcher-continuity.md:119-127,222-235: inspect one automatic failure notice; inspect registration/startup on missing claim or exhaustion; automatic ownership, no manual loop.
+Old 15 -> new 10: started/attached indicate a live cycle.
+Old 16 -> new 16 pointer; watcher-continuity.md:395-414 (Arm-layer cycle contract) and :182-202 (Claude handling successor): verified attached successor continuity.
+Old 17 -> new 7-8,16 pointer; watcher-continuity.md:204-220 (Durable queue and turn-end backstop): durable queue and bounded Stop recovery.
+Old 18 -> new 16 pointer; watcher-continuity.md:222-235 explicitly retains no PreToolUse watcher-status denial.
+Old 19 -> new 16 pointer; watcher-continuity.md:99-117 (Claude session-lock ownership) owns exact recovery boundary.
+Old 20-22 -> new 14,16 pointer; turnend-guard.md:55-151 (Guard predicates), :417-464 (failure progression/block budget/attended fail-open): final guard, PID/fresh beacon, foreign-live-owner safe exit, mid-turn rules, open claims and bounded fail-open.
+Old 23 -> new 12: silent parked waiting.
+Old 25-27 -> new 16 pointer; watcher-continuity.md:87-97,129-135,182-235,395-430 and linked supervision-host.md: actual watcher/arm wrapper, host-off path, verified successors and clean-close failure contract.
+
+Mapping is a review aid, not behavioral proof. Live evidence is native-supervision.json and native-failure-recovery.json.

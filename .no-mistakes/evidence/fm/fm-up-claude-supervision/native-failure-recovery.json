@@ -1,0 +1,418 @@
+{
+  "native_tracked_hooks": true,
+  "terminal_size": "120x40",
+  "real_failure_notice": true,
+  "failure_notice_count": 1,
+  "recovered": true,
+  "retired": true,
+  "completed": true,
+  "pane_exit": "1 0",
+  "samples": [
+    {
+      "stage": "real_failure_notice_received",
+      "notice": "firstmate watcher auto-arm FAILED - the Stop-owned automatic supervision mechanism is broken after 2 bounded attempts, and no live watcher with a fresh beacon was verified.\nwatcher: FAILED - watcher cycle exited 126 without an actionable reason\nDo not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.\n",
+      "fault": "executable permission removed from real watcher; restored immediately after this notice"
+    },
+    {
+      "stage": "stop_owned_recovery_parked",
+      "epoch": "epoch=2 owner_pid=84190 outcome=arming updated_at=1796960274 owner_session_id=dc1a5fdd-d77d-4ed6-b1c9-0e45c016c5ca claude_session=dc1a5fdd-d77d-4ed6-b1c9-0e45c016c5ca",
+      "live_watcher_pid": 84627
+    }
+  ],
+  "observed": [
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -80",
+        "description": "Run session-start digest"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -80",
+        "description": "Run session-start digest"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-supervision-instructions.sh claude 2>&1 | head -80; ls $FM_HOME/state",
+        "description": "Show supervision protocol"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-supervision-instructions.sh claude 2>&1 | head -80; ls $FM_HOME/state",
+        "description": "Show supervision protocol"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-supervision-instructions.sh --harness claude 2>&1",
+        "description": "Show Claude supervision protocol"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-supervision-instructions.sh --harness claude 2>&1",
+        "description": "Show Claude supervision protocol"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1",
+        "description": "Drain wake queue"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1",
+        "description": "Drain wake queue"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1; ls -l bin/fm-watch.sh",
+        "description": "Drain queue and inspect watcher mode"
+      },
+      "queue": "",
+      "epoch": "epoch=1 owner_pid=82062 outcome=failed updated_at=1796960269 claude_session=dc1a5fdd-d77d-4ed6-b1c9-0e45c016c5ca"
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1; ls -l bin/fm-watch.sh",
+        "description": "Drain queue and inspect watcher mode"
+      },
+      "queue": "",
+      "epoch": "epoch=1 owner_pid=82062 outcome=failed updated_at=1796960269 claude_session=dc1a5fdd-d77d-4ed6-b1c9-0e45c016c5ca"
+    }
+  ],
+  "events": [
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01KuiJdsSzMPgfMXfxgHJcm6",
+          "name": "Bash",
+          "input": {
+            "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -80",
+            "description": "Run session-start digest"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01KuiJdsSzMPgfMXfxgHJcm6",
+          "type": "tool_result",
+          "content": "FM_HOME=<worktree>/.test-lab/native-failure\ndata/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,\nand data/learnings.md.\nDo NOT re-read any of them after reading this digest, and do NOT bulk-read\ndata/backlog.md or state/*.status: re-reading everything defeats the entire\npoint of this command.\n\nGo to a source directly only when:\n  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),\n  - its contents looked unparseable or corrupt,\n  - an individual full status log is needed for older wake-event history, or a\n    status line was capped and its tail matters (each task's full log path is\n    printed with its tail),\n  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),\n  - the backlog listing disclosed omitted queued items and this turn needs them,\n  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this\n    turn needs their verdict (bin/fm-startup-network.sh report),\n  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in\n    which case that stage's sources were never emitted and must be reconciled.\n\n================================================================================\nFLEET STATE\n================================================================================\n\ndata/backlog.md\n--------------------------------------------------------------------------------\nABSENT\n\nWork under way (state/*.meta)\n--------------------------------------------------------------------------------\n(none)\n\nOrphan status logs (state/*.status without matching .meta)\n--------------------------------------------------------------------------------\n(none)\n\nAFK\n--------------------------------------------------------------------------------\nabsent\n\n================================================================================\nNETWORK CHECKS\n================================================================================\nIN PROGRESS - the deferred network checks have not finished yet.\nNOT yet confirmed: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.\nStarted 2s ago, bounded at 120s.\nOnly a FAILED or otherwise actionable result arrives as a `check: startup-network` wake; a clean success stays silent.\nThe durable result is readable on demand with <worktree>/bin/fm-startup-network.sh report; until it finishes, treat none of it as confirmed.\n\n================================================================================\nCONTEXT\n================================================================================\n\ndata/projects.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/secondmates.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/captain.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)\n--------------------------------------------------------------------------------\nABSENT\n\ndata/learnings.md\n--------------------------------------------------------------------------------\nABSENT\n\n================================================================================\nNEXT STEP\n================================================================================\nFollow the supervision operating instructions block above for harness 'claude'.\nThis script never starts supervision itself.\n\nThe digest above is complete for this session start. The READ-ONCE CONTRACT\nsection near the top of it governs what may still be read from disk.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I need the supervision block from the top."
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_017JLGRhDHTCm7wZo7ibTegh",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-supervision-instructions.sh claude 2>&1 | head -80; ls $FM_HOME/state",
+            "description": "Show supervision protocol"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_017JLGRhDHTCm7wZo7ibTegh",
+          "type": "tool_result",
+          "content": "error: unknown argument: claude\nUsage: fm-supervision-instructions.sh [--harness <name>] [--read-only 0|1] [--afk 0|1] [--afk-mode away|quiet] [--x-mode 0|1] [--repair-line] [--queue-pending 0|1]\n\nPrint the current primary harness's supervision operating instructions.\nWith --repair-line, print one concise repair instruction for guard and hook messages.\n--afk-mode only matters when --afk 1 (present); it selects the away-mode vs\nquiet-mode (kunchenguid/firstmate#2356) wording, and defaults to away.\nhome-summary.json\nlab.check-trust\nlab.check.sh\nterminal-outcomes",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01RtVtQ697d8n5MXeMxpAs1u",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-supervision-instructions.sh --harness claude 2>&1",
+            "description": "Show Claude supervision protocol"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01RtVtQ697d8n5MXeMxpAs1u",
+          "type": "tool_result",
+          "content": "================================================================================\nSUPERVISION OPERATING INSTRUCTIONS - primary harness: claude\n================================================================================\nCurrent state:\n- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.\n- Away/quiet mode: inactive.\n- X mode: inactive; use the default watcher cadence.\n- Ordinary wake: the Stop-owned auto-arm (bin/fm-claude-stop-autoarm.sh) already owns watcher continuity; drain and handle the wake, and do not arm another cycle yourself.\n\nMode: Claude Stop-hook-owned supervision.\n\nWhen you own supervision and away mode is inactive:\n\n1. Drain first with `bin/fm-wake-drain.sh`, including on `Stop hook feedback` (`signal:`, `stale:`, `check:`, or `heartbeat`).\n   Read every row, including OPEN DECISIONS, UNREAD STATUS and RECORD DIVERGENCE.\n   Handle the wakes, reconcile those entries, then run the exact generation-bound `--ack-through` command printed as `WAKE_ACK_REQUIRED` once.\n   Until then, interrupted work remains durable for idempotent re-handling.\n2. On an attach-status line alone, still drain; act only on drain entries or a real watcher reason.\n   `watcher: started` and `watcher: attached` confirm a live cycle only.\n   Leave all arming to the Stop hook at turn end.\n   Wait silently while parked.\n3. On the one `firstmate watcher auto-arm FAILED` notice, drain and inspect the failure.\n   If the hook fails to claim the home or exhausts recovery, follow the emitted repair guidance and inspect hook registration and watcher startup before ending the turn.\n\nSee [watcher continuity](../watcher-continuity.md#claude-stop-hook) for ownership and cycle handling, and the [turn-end guard](../turnend-guard.md#guard-predicates) for the Stop and mid-turn checks.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Protocol says the Stop hook arms the watcher; I'll drain now and then end the turn so the hook arms (and the injected fault surfaces)."
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01SnGKMpHAqVPMzMsuLTBPZQ",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-wake-drain.sh 2>&1",
+            "description": "Drain wake queue"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01SnGKMpHAqVPMzMsuLTBPZQ",
+          "type": "tool_result",
+          "content": "WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": []
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Captain, the startup check is done and the wake queue was empty, so nothing needed acknowledging. The monitoring watcher hasn't started yet: the drain reported it down, with no heartbeat so far. That fits the protocol, because the end-of-turn hook starts it. I'm ending this turn so the hook tries to start it. With the injected fault in place, that attempt should fail and send the failure notification. When it arrives, I'll handle it and recover using the emitted protocol.\n\nThe network checks started at session start were still running when I last looked, so none of them are confirmed yet."
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "firstmate watcher auto-arm FAILED - the Stop-owned automatic supervision mechanism is broken after 2 bounded attempts, and no live watcher with a fresh beacon was verified.\nwatcher: FAILED - watcher cycle exited 126 without an actionable reason\nDo not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.\n",
+      "exit_code": 2,
+      "outcome": "error"
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Stop hook feedback:\n[[ -z \"${FM_TASK_ID:-}\" ] || exit 0; [ -z \"${GROK_AGENT:-}${GROK_HOOK_EVENT:-}\" ] || exit 0; exec \"$CLAUDE_PROJECT_DIR\"/bin/fm-claude-stop-autoarm.sh]: firstmate watcher auto-arm FAILED - the Stop-owned automatic supervision mechanism is broken after 2 bounded attempts, and no live watcher with a fresh beacon was verified.\nwatcher: FAILED - watcher cycle exited 126 without an actionable reason\nDo not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.\n"
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Per protocol: drain, inspect the failure."
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01TJ1F1YqdG8GTxzeT9ZrPTg",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-wake-drain.sh 2>&1; ls -l bin/fm-watch.sh",
+            "description": "Drain queue and inspect watcher mode"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01TJ1F1YqdG8GTxzeT9ZrPTg",
+          "type": "tool_result",
+          "content": "WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.\n-rwxr-xr-x@ 1 mattskinner  staff  283088 Dec 10 19:27 bin/fm-watch.sh",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": []
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Captain, the failure notification came in and I've looked into it. The watcher exited with code 126, which means \"not executable\", so it was caused by the test's injected fault and not by a defect in the hook. The end-of-turn hook did fire and tried twice, which shows it's registered correctly. The executable bit on the watcher script is now back (`-rwxr-xr-x`), so the driver has undone the fault.\n\nThe wake queue was empty again, so nothing needed acknowledging. Monitoring is still down at this moment. Following the protocol, I didn't start it by hand; the end-of-turn hook should start it now that the script can run. No action is needed from you."
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "result": "Captain, the failure notification came in and I've looked into it. The watcher exited with code 126, which means \"not executable\", so it was caused by the test's injected fault and not by a defect in the hook. The end-of-turn hook did fire and tried twice, which shows it's registered correctly. The executable bit on the watcher script is now back (`-rwxr-xr-x`), so the driver has undone the fault.\n\nThe wake queue was empty again, so nothing needed acknowledging. Monitoring is still down at this moment. Following the protocol, I didn't start it by hand; the end-of-turn hook should start it now that the script can run. No action is needed from you.",
+      "num_turns": 7,
+      "terminal_reason": "completed"
+    }
+  ],
+  "watcher_mode_restored": true,
+  "socket_teardown_status": 0
+}

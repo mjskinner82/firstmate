@@ -1,0 +1,10 @@
+state=done
+pid=13898
+started=1796960091
+finished=1796960092
+rc=0
+locked=0
+phases=probe
+generation=1796960091.13850.13087
+lock_pid=5606
+report_published=1

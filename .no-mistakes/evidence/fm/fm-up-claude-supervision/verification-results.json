@@ -1,0 +1,13 @@
+{
+  "renderer_suite_exit": 0,
+  "native_session_exit": 0,
+  "failure_session_exit": 0,
+  "native_wake_acknowledgements": 1,
+  "failure_notices": 1,
+  "stop_owned_recovery": true,
+  "native_tmux_socket_teardown": 0,
+  "failure_tmux_socket_teardown": 0,
+  "temporary_primary_marker_removed": true,
+  "watcher_mode_restored": true,
+  "tracked_diff": ""
+}

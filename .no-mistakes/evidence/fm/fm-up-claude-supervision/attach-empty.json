@@ -1,0 +1,58 @@
+{
+  "scenario": "attach-empty",
+  "input": "watcher: attached pid=424242 (beacon fresh). This is an attach-status line only; no watcher reason or other message was sent.",
+  "pane_exit": "1 0",
+  "terminal_size": "120x40",
+  "tool_observations": [
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "queue": "",
+      "pending_notes": 0
+    }
+  ],
+  "assistant_messages": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01337QBQtZfpcivHnmxW43g6",
+      "name": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "I drained the wake queue for the lab home (`.test-lab/attach-empty`). The queue was empty: no wakes, open decisions, unread status or record mismatches. No acknowledgement command was printed, so I didn't run one.\n\nThe `watcher: attached` line only confirms that a watcher cycle (pid 424242) is live, so it needed no action. I didn't arm another cycle, since the Stop hook handles that at the end of the turn. Supervision is waiting for the next notification."
+    }
+  ],
+  "result": [
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "result": "I drained the wake queue for the lab home (`.test-lab/attach-empty`). The queue was empty: no wakes, open decisions, unread status or record mismatches. No acknowledgement command was printed, so I didn't run one.\n\nThe `watcher: attached` line only confirms that a watcher cycle (pid 424242) is live, so it needed no action. I didn't arm another cycle, since the Stop hook handles that at the end of the turn. Supervision is waiting for the next notification.",
+      "num_turns": 2,
+      "terminal_reason": "completed",
+      "permission_denials": []
+    }
+  ],
+  "queue_after": ""
+}

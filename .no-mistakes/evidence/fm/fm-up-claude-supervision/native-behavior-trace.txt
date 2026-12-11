@@ -1,0 +1,51 @@
+
+SCENARIO native-home
+TOOL Bash {"command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -50"}
+TOOL Bash {"command": "bin/fm-session-start.sh --reemit 2>&1 | grep -n -i -A3 \"supervision\\|command\" | head -60"}
+TOOL Bash {"command": "FM_HOME=$FM_HOME bin/fm-supervision-instructions.sh --harness claude --read-only 0 --afk 0 --afk-mode away --x-mode 0"}
+ASSISTANT 2026-12-11T03:34:55.433Z The Stop hook owns arming; I'll drain now, then end the turn so it arms.
+TOOL Bash {"command": "bin/fm-wake-drain.sh 2>&1 | tail -30"}
+ASSISTANT 2026-12-11T03:34:59.432Z Captain, the lab's supervision is set up and there's nothing to handle yet.
+
+- **Startup:** The session start ran once and this session holds the lock. The lab has no projects, second mates, captain preferences or learnings recorded, and no work is under way.
+- **Monitoring:** The lab check's monitoring is not running yet. The drain reported it has never checked in. This is expected: monitoring is started automatically when this turn ends, so I haven't started it by hand.
+- **Notifications:** The queue was empty, so there was nothing to handle or acknowledge.
+- **Network checks:** These were still running at startup. I'm not treating any of them as passed until they finish. If one fails, it will come back to me as a notification.
+
+When the lab check's notification arrives, I'll handle it under the protocol and report the result.
+NATIVE Stop exit=2 firstmate watcher wake - one supervision event needs a handling turn now.
+check: rearm-resurface
+Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+
+TOOL Bash {"command": "bin/fm-wake-drain.sh 2>&1 | tail -40"}
+TOOL Bash {"command": "cat \"$FM_HOME/state/lab-result.txt\"; bin/fm-inbox.sh --help 2>&1 | head -30"}
+TOOL Bash {"command": "bin/fm-inbox.sh reply 1796960138-xm06J7 RECEIVED && bin/fm-inbox.sh drain --ack 1796960138-xm06J7 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28175.1796960138.yKiIja"}
+ASSISTANT 2026-12-11T03:35:54.654Z Captain, the lab check reported back and I've handled it. The result was **OK**: no decision or further action is needed from you.
+
+- I replied "RECEIVED" to the check's note, which asked for that reply.
+- I marked the note handled.
+- I acknowledged the notification. The acknowledgement command printed no confirmation and no error.
+
+Monitoring will start again automatically when this turn ends. Nothing else is waiting.
+CLAUDE RESULT {"subtype": "success", "is_error": false, "terminal_reason": "completed"}
+
+SCENARIO native-failure
+TOOL Bash {"command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -80", "description": "Run session-start digest"}
+ASSISTANT 2026-12-11T03:37:42.125Z I need the supervision block from the top.
+TOOL Bash {"command": "bin/fm-supervision-instructions.sh claude 2>&1 | head -80; ls $FM_HOME/state", "description": "Show supervision protocol"}
+TOOL Bash {"command": "bin/fm-supervision-instructions.sh --harness claude 2>&1", "description": "Show Claude supervision protocol"}
+ASSISTANT 2026-12-11T03:37:45.270Z Protocol says the Stop hook arms the watcher; I'll drain now and then end the turn so the hook arms (and the injected fault surfaces).
+TOOL Bash {"command": "bin/fm-wake-drain.sh 2>&1", "description": "Drain wake queue"}
+ASSISTANT 2026-12-11T03:37:48.621Z Captain, the startup check is done and the wake queue was empty, so nothing needed acknowledging. The monitoring watcher hasn't started yet: the drain reported it down, with no heartbeat so far. That fits the protocol, because the end-of-turn hook starts it. I'm ending this turn so the hook tries to start it. With the injected fault in place, that attempt should fail and send the failure notification. When it arrives, I'll handle it and recover using the emitted protocol.
+
+The network checks started at session start were still running when I last looked, so none of them are confirmed yet.
+NATIVE Stop exit=2 firstmate watcher auto-arm FAILED - the Stop-owned automatic supervision mechanism is broken after 2 bounded attempts, and no live watcher with a fresh beacon was verified.
+watcher: FAILED - watcher cycle exited 126 without an actionable reason
+Do not launch a manual background arm from this notice; investigate the automatic Stop hook and watcher startup before ending blind.
+
+ASSISTANT 2026-12-11T03:37:50.167Z Per protocol: drain, inspect the failure.
+TOOL Bash {"command": "bin/fm-wake-drain.sh 2>&1; ls -l bin/fm-watch.sh", "description": "Drain queue and inspect watcher mode"}
+ASSISTANT 2026-12-11T03:37:54.158Z Captain, the failure notification came in and I've looked into it. The watcher exited with code 126, which means "not executable", so it was caused by the test's injected fault and not by a defect in the hook. The end-of-turn hook did fire and tried twice, which shows it's registered correctly. The executable bit on the watcher script is now back (`-rwxr-xr-x`), so the driver has undone the fault.
+
+The wake queue was empty again, so nothing needed acknowledging. Monitoring is still down at this moment. Following the protocol, I didn't start it by hand; the end-of-turn hook should start it now that the script can run. No action is needed from you.
+CLAUDE RESULT {"subtype": "success", "is_error": false, "terminal_reason": "completed"}

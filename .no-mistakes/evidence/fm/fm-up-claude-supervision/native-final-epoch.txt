@@ -1,0 +1,2 @@
+epoch=2 owner_pid=31204 outcome=clean updated_at=1796960172 claude_session=23ed770a-e8c5-4e16-9959-f1246534139f
+Fri Dec 11 03:35:54 2026     bash <worktree>/bin/fm-claude-stop-autoarm.sh

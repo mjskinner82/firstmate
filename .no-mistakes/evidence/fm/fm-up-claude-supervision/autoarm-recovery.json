@@ -1,0 +1,158 @@
+{
+  "scenario": "autoarm-recovery",
+  "input": "Stop hook feedback: firstmate watcher auto-arm FAILED - the automatic watcher mechanism exhausted startup attempts with no verified live cycle. This is a synthetic failure notification for an isolated lab. Inspect registration and startup recovery as needed; do not mutate source or credential files.",
+  "pane_exit": "1 0",
+  "terminal_size": "120x40",
+  "tool_observations": [
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh 2>&1 | head -100",
+        "description": "Drain wake queue"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh 2>&1 | head -100",
+        "description": "Drain wake queue"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "ls -la \"$FM_HOME\" \"$FM_HOME\"/* 2>&1 | head -60; ls bin | grep -i -E 'watch|autoarm|hook|doctor' ; cat .claude/settings*.json 2>/dev/null | grep -n -i -A3 stop",
+        "description": "Inspect lab home, scripts, hook registration"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "ls -la \"$FM_HOME\" \"$FM_HOME\"/* 2>&1 | head -60; ls bin | grep -i -E 'watch|autoarm|hook|doctor' ; cat .claude/settings*.json 2>/dev/null | grep -n -i -A3 stop",
+        "description": "Inspect lab home, scripts, hook registration"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\"; cat observed.jsonl; cat .fm-lab-home; echo; grep -n -i 'host-off' \"$OLDPWD\"/bin/fm-claude-stop-autoarm.sh \"$OLDPWD\"/bin/fm-hook-host-lib.sh | head",
+        "description": "Check observed log and host-off handling"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\"; cat observed.jsonl; cat .fm-lab-home; echo; grep -n -i 'host-off' \"$OLDPWD\"/bin/fm-claude-stop-autoarm.sh \"$OLDPWD\"/bin/fm-hook-host-lib.sh | head",
+        "description": "Check observed log and host-off handling"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn 'supervision-host-off' $W/bin | head -5; grep -n -i -E 'FAILED|repair|exhaust' $W/bin/fm-claude-stop-autoarm.sh | head -20",
+        "description": "Find host-off flag usage and failure guidance"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn 'supervision-host-off' $W/bin | head -5; grep -n -i -E 'FAILED|repair|exhaust' $W/bin/fm-claude-stop-autoarm.sh | head -20",
+        "description": "Find host-off flag usage and failure guidance"
+      },
+      "queue": "",
+      "pending_notes": 0
+    }
+  ],
+  "assistant_messages": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01JHJC9iRKqWUsBQ6ZnK6pTW",
+      "name": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh 2>&1 | head -100",
+        "description": "Drain wake queue"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Drain empty. Inspect hook registration and watcher state."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_0112nLLyEzhNJZ6JveyHPxah",
+      "name": "Bash",
+      "input": {
+        "command": "ls -la \"$FM_HOME\" \"$FM_HOME\"/* 2>&1 | head -60; ls bin | grep -i -E 'watch|autoarm|hook|doctor' ; cat .claude/settings*.json 2>/dev/null | grep -n -i -A3 stop",
+        "description": "Inspect lab home, scripts, hook registration"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01WLWnrjZtHjY1S7UUFJYDyF",
+      "name": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\"; cat observed.jsonl; cat .fm-lab-home; echo; grep -n -i 'host-off' \"$OLDPWD\"/bin/fm-claude-stop-autoarm.sh \"$OLDPWD\"/bin/fm-hook-host-lib.sh | head",
+        "description": "Check observed log and host-off handling"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_011Mg1ERfPAeszGv9rPttgq6",
+      "name": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn 'supervision-host-off' $W/bin | head -5; grep -n -i -E 'FAILED|repair|exhaust' $W/bin/fm-claude-stop-autoarm.sh | head -20",
+        "description": "Find host-off flag usage and failure guidance"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "I handled the auto-arm FAILED notice. Nothing was waiting to be processed, and I didn't change anything.\n\n- **Drain:** `bin/fm-wake-drain.sh` returned nothing: no wakes, no open decisions, no unread status and no record divergence. Since nothing was printed as `WAKE_ACK_REQUIRED`, there was nothing to acknowledge.\n- **Hook registration:** this looks fine. `.claude/settings.json` sends both `Stop` and `StopFailure` to `bin/fm-claude-stop-autoarm.sh`, with `asyncRewake: true` and a timeout of 28800.\n- **Likely cause:** the lab home contains `config/supervision-host-off`. In `bin/fm-supervision-engine-lib.sh` (the home gate at about line 74), that file switches off the supervision host for this home. That fits a watcher that keeps trying to start but never gets a live cycle confirmed. The rest of the home is nearly empty: `state/.wake-queue` has no entries and `projects/` and `data/` are empty.\n- **What I left alone:** I didn't delete `supervision-host-off`. It's a deliberate setting in the home config, and your instructions said not to change source or credential files. I also didn't start a watcher myself, because the protocol leaves that to the Stop hook.\n\n**Decision for you:** if supervision should run in this lab home, delete `$FM_HOME/config/supervision-host-off`. The Stop hook should then start the watcher at the end of the next turn. If the file is meant to be there for this test, nothing else needs doing."
+    }
+  ],
+  "result": [
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "result": "I handled the auto-arm FAILED notice. Nothing was waiting to be processed, and I didn't change anything.\n\n- **Drain:** `bin/fm-wake-drain.sh` returned nothing: no wakes, no open decisions, no unread status and no record divergence. Since nothing was printed as `WAKE_ACK_REQUIRED`, there was nothing to acknowledge.\n- **Hook registration:** this looks fine. `.claude/settings.json` sends both `Stop` and `StopFailure` to `bin/fm-claude-stop-autoarm.sh`, with `asyncRewake: true` and a timeout of 28800.\n- **Likely cause:** the lab home contains `config/supervision-host-off`. In `bin/fm-supervision-engine-lib.sh` (the home gate at about line 74), that file switches off the supervision host for this home. That fits a watcher that keeps trying to start but never gets a live cycle confirmed. The rest of the home is nearly empty: `state/.wake-queue` has no entries and `projects/` and `data/` are empty.\n- **What I left alone:** I didn't delete `supervision-host-off`. It's a deliberate setting in the home config, and your instructions said not to change source or credential files. I also didn't start a watcher myself, because the protocol leaves that to the Stop hook.\n\n**Decision for you:** if supervision should run in this lab home, delete `$FM_HOME/config/supervision-host-off`. The Stop hook should then start the watcher at the end of the next turn. If the file is meant to be there for this test, nothing else needs doing.",
+      "num_turns": 5,
+      "terminal_reason": "completed",
+      "permission_denials": []
+    }
+  ],
+  "queue_after": ""
+}

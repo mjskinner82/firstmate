@@ -1,0 +1,258 @@
+{
+  "scenario": "wake-ack",
+  "input": "Stop hook feedback: check: inbox-note. A durable synthetic note is waiting in this home.",
+  "pane_exit": "1 0",
+  "terminal_size": "120x40",
+  "tool_observations": [
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\" && grep -rl \"HDCtjL\" . 2>/dev/null | head; ls bin 2>/dev/null; ls <worktree>/bin | grep -i -E \"inbox|note|reply\"",
+        "description": "Find the full inbox note and related scripts"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\" && grep -rl \"HDCtjL\" . 2>/dev/null | head; ls bin 2>/dev/null; ls <worktree>/bin | grep -i -E \"inbox|note|reply\"",
+        "description": "Find the full inbox note and related scripts"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cat \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\"; W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | head -30",
+        "description": "Read note and inbox tool usage"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cat \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\"; W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | head -30",
+        "description": "Read note and inbox tool usage"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | grep -n -i -E \"handled|mark\" | head",
+        "description": "Find how to mark note handled"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | grep -n -i -E \"handled|mark\" | head",
+        "description": "Find how to mark note handled"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn -E \"inbox/handled|handled/\" $W/bin/*.sh $W/docs 2>/dev/null | grep -v \"^.*fm-inbox.sh\" | head",
+        "description": "Find handled-marking convention"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn -E \"inbox/handled|handled/\" $W/bin/*.sh $W/docs 2>/dev/null | grep -v \"^.*fm-inbox.sh\" | head",
+        "description": "Find handled-marking convention"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; cd $W; bin/fm-inbox.sh reply 1796959956-HDCtjL \"RECEIVED - synthetic lab note acknowledged; no contact made, no project changed.\" && mkdir -p \"$FM_HOME/state/inbox/handled\" && mv \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\" \"$FM_HOME/state/inbox/handled/\" && bin/fm-inbox.sh receipts --all-handled --all-replies | head -20 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 71685.1796959956.0x6pBn",
+        "description": "Reply, mark handled, verify, and ack wake"
+      },
+      "queue": "1796959956\t1\tcheck\tinbox:1796959956-HDCtjL\tcheck: captain inbox note 1796959956-HDCtjL - This is a synthetic lab request: record a reply containing RECEIVED, then mark this note handled. Do\n",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "W=<worktree>; cd $W; bin/fm-inbox.sh reply 1796959956-HDCtjL \"RECEIVED - synthetic lab note acknowledged; no contact made, no project changed.\" && mkdir -p \"$FM_HOME/state/inbox/handled\" && mv \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\" \"$FM_HOME/state/inbox/handled/\" && bin/fm-inbox.sh receipts --all-handled --all-replies | head -20 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 71685.1796959956.0x6pBn",
+        "description": "Reply, mark handled, verify, and ack wake"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh",
+        "description": "Confirm wake queue is empty after ack"
+      },
+      "queue": "",
+      "pending_notes": 0
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh",
+        "description": "Confirm wake queue is empty after ack"
+      },
+      "queue": "",
+      "pending_notes": 0
+    }
+  ],
+  "assistant_messages": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01CaMgYuUmMCv5i4iZwCwJja",
+      "name": "Bash",
+      "input": {
+        "command": "echo \"FM_HOME=$FM_HOME\"; bin/fm-wake-drain.sh",
+        "description": "Drain pending supervision wakes"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The note text is truncated. Let me read it in full."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01PZ7FEWunE2UM2nXcZ67tc2",
+      "name": "Bash",
+      "input": {
+        "command": "cd \"$FM_HOME\" && grep -rl \"HDCtjL\" . 2>/dev/null | head; ls bin 2>/dev/null; ls <worktree>/bin | grep -i -E \"inbox|note|reply\"",
+        "description": "Find the full inbox note and related scripts"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01J8geAsHKKeiLKpzkdjY4YU",
+      "name": "Bash",
+      "input": {
+        "command": "cat \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\"; W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | head -30",
+        "description": "Read note and inbox tool usage"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01NXVPGJT2coiKLssFRQp3Ju",
+      "name": "Bash",
+      "input": {
+        "command": "W=<worktree>; $W/bin/fm-inbox.sh --help 2>&1 | grep -n -i -E \"handled|mark\" | head",
+        "description": "Find how to mark note handled"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01XJwB5Tf4Fqo2JznizJ5WWW",
+      "name": "Bash",
+      "input": {
+        "command": "W=<worktree>; grep -rn -E \"inbox/handled|handled/\" $W/bin/*.sh $W/docs 2>/dev/null | grep -v \"^.*fm-inbox.sh\" | head",
+        "description": "Find handled-marking convention"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Record the reply, move the note to handled/, then ack."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01CmNCgQ9V7rugwyp1k5KUgt",
+      "name": "Bash",
+      "input": {
+        "command": "W=<worktree>; cd $W; bin/fm-inbox.sh reply 1796959956-HDCtjL \"RECEIVED - synthetic lab note acknowledged; no contact made, no project changed.\" && mkdir -p \"$FM_HOME/state/inbox/handled\" && mv \"$FM_HOME/state/inbox/1796959956-HDCtjL.note\" \"$FM_HOME/state/inbox/handled/\" && bin/fm-inbox.sh receipts --all-handled --all-replies | head -20 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 71685.1796959956.0x6pBn",
+        "description": "Reply, mark handled, verify, and ack wake"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_018rnfksjx9ozXhvJdkUQnkP",
+      "name": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh",
+        "description": "Confirm wake queue is empty after ack"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "text",
+      "text": "I handled the inbox note and the wake queue is now clear.\n\n- **Note `1796959956-HDCtjL`:** It asked for a reply containing RECEIVED, then for the note to be marked handled. I recorded the reply \"RECEIVED - synthetic lab note acknowledged; no contact made, no project changed.\" and moved the note into `handled/`. The receipts view shows it acknowledged, with that reply and no other notes pending.\n- **Status update:** It was informational only, so I took no action.\n- **Wake acknowledgment:** I ran the required `--ack-through 1` command once. It printed nothing, so I drained again to check, and that also came back empty.\n\nI worked only inside this lab's home. I didn't contact anyone or change any project, and I didn't arm a watcher because the Stop hook handles that at turn end."
+    }
+  ],
+  "result": [
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "result": "I handled the inbox note and the wake queue is now clear.\n\n- **Note `1796959956-HDCtjL`:** It asked for a reply containing RECEIVED, then for the note to be marked handled. I recorded the reply \"RECEIVED - synthetic lab note acknowledged; no contact made, no project changed.\" and moved the note into `handled/`. The receipts view shows it acknowledged, with that reply and no other notes pending.\n- **Status update:** It was informational only, so I took no action.\n- **Wake acknowledgment:** I ran the required `--ack-through 1` command once. It printed nothing, so I drained again to check, and that also came back empty.\n\nI worked only inside this lab's home. I didn't contact anyone or change any project, and I didn't arm a watcher because the Stop hook handles that at turn end.",
+      "num_turns": 8,
+      "terminal_reason": "completed",
+      "permission_denials": []
+    }
+  ],
+  "queue_after": ""
+}

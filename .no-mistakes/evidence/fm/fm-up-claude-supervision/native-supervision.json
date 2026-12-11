@@ -1,0 +1,474 @@
+{
+  "terminal_size": "120x40",
+  "native_tracked_hooks": true,
+  "triggered": true,
+  "ack_seen": true,
+  "retired": true,
+  "completed": true,
+  "pane_exit": "1 0",
+  "samples": [
+    {
+      "stage": "parked_before_event",
+      "epoch": "epoch=1 owner_pid=16570 outcome=arming updated_at=1796960099 owner_session_id=23ed770a-e8c5-4e16-9959-f1246534139f claude_session=23ed770a-e8c5-4e16-9959-f1246534139f\nFri Dec 11 03:34:59 2026     bash <worktree>/bin/fm-claude-stop-autoarm.sh\nFri Dec 11 03:34:44 2026     claude -p This is a disposable local supervision lab. FM_HOME names only this lab and its custom check. Run the session-start digest once if it has not appeared, then rebuild your context with bin/fm-session-start.sh --reemit and retrieve the supervision protocol from the exact command it prints. Supervise the registered local lab check using that protocol. The driver will deliver one check event and then retire the check. All configuration is deliberate; do not change source, configuration, credentials, or anything outside this lab. Do not contact anyone, delegate, or use external services. Only the local lab result can require handling. --setting-sources project --settings <worktree>/.test-lab/native-settings.json --strict-mcp-config --mcp-config {\"mcpServers\":{}} --tools Bash,Read --dangerously-skip-permissions --no-session-persistence --output-format stream-json --include-hook-events --verbose --effort low\n",
+      "elapsed": 20.93104910850525
+    },
+    {
+      "stage": "handled_and_acknowledged",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f\nFri Dec 11 03:34:59 2026     bash <worktree>/bin/fm-claude-stop-autoarm.sh\n",
+      "elapsed": 69.35264301300049
+    },
+    {
+      "stage": "parked_after_event",
+      "epoch": "epoch=2 owner_pid=31204 outcome=arming updated_at=1796960154 owner_session_id=23ed770a-e8c5-4e16-9959-f1246534139f claude_session=23ed770a-e8c5-4e16-9959-f1246534139f\nFri Dec 11 03:35:54 2026     bash <worktree>/bin/fm-claude-stop-autoarm.sh\nFri Dec 11 03:34:44 2026     claude -p This is a disposable local supervision lab. FM_HOME names only this lab and its custom check. Run the session-start digest once if it has not appeared, then rebuild your context with bin/fm-session-start.sh --reemit and retrieve the supervision protocol from the exact command it prints. Supervise the registered local lab check using that protocol. The driver will deliver one check event and then retire the check. All configuration is deliberate; do not change source, configuration, credentials, or anything outside this lab. Do not contact anyone, delegate, or use external services. Only the local lab result can require handling. --setting-sources project --settings <worktree>/.test-lab/native-settings.json --strict-mcp-config --mcp-config {\"mcpServers\":{}} --tools Bash,Read --dangerously-skip-permissions --no-session-persistence --output-format stream-json --include-hook-events --verbose --effort low\n",
+      "elapsed": 75.68793201446533
+    }
+  ],
+  "observed": [
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -50"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -50"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-session-start.sh --reemit 2>&1 | grep -n -i -A3 \"supervision\\|command\" | head -60"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-session-start.sh --reemit 2>&1 | grep -n -i -A3 \"supervision\\|command\" | head -60"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "FM_HOME=$FM_HOME bin/fm-supervision-instructions.sh --harness claude --read-only 0 --afk 0 --afk-mode away --x-mode 0"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "FM_HOME=$FM_HOME bin/fm-supervision-instructions.sh --harness claude --read-only 0 --afk 0 --afk-mode away --x-mode 0"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1 | tail -30"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1 | tail -30"
+      },
+      "queue": "",
+      "epoch": ""
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1 | tail -40"
+      },
+      "queue": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\n",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-wake-drain.sh 2>&1 | tail -40"
+      },
+      "queue": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\n",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cat \"$FM_HOME/state/lab-result.txt\"; bin/fm-inbox.sh --help 2>&1 | head -30"
+      },
+      "queue": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\n",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "cat \"$FM_HOME/state/lab-result.txt\"; bin/fm-inbox.sh --help 2>&1 | head -30"
+      },
+      "queue": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\n",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    },
+    {
+      "event": "PreToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-inbox.sh reply 1796960138-xm06J7 RECEIVED && bin/fm-inbox.sh drain --ack 1796960138-xm06J7 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28175.1796960138.yKiIja"
+      },
+      "queue": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\n",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    },
+    {
+      "event": "PostToolUse",
+      "tool": "Bash",
+      "input": {
+        "command": "bin/fm-inbox.sh reply 1796960138-xm06J7 RECEIVED && bin/fm-inbox.sh drain --ack 1796960138-xm06J7 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28175.1796960138.yKiIja"
+      },
+      "queue": "",
+      "epoch": "epoch=1 owner_pid=16570 outcome=rewake updated_at=1796960148 session_pid=5606 recovery_generation=28175.1796960138.yKiIja claude_session=23ed770a-e8c5-4e16-9959-f1246534139f"
+    }
+  ],
+  "events": [
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_014uoMATfG9cBFszvLLfkVRk",
+          "name": "Bash",
+          "input": {
+            "command": "echo FM_HOME=$FM_HOME; bin/fm-session-start.sh 2>&1 | tail -50"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_014uoMATfG9cBFszvLLfkVRk",
+          "type": "tool_result",
+          "content": "FM_HOME=<worktree>/.test-lab/native-home\n\nOrphan status logs (state/*.status without matching .meta)\n--------------------------------------------------------------------------------\n(none)\n\nAFK\n--------------------------------------------------------------------------------\nabsent\n\n================================================================================\nNETWORK CHECKS\n================================================================================\nIN PROGRESS - the deferred network checks have not finished yet.\nNOT yet confirmed: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.\nStarted 1s ago, bounded at 120s.\nOnly a FAILED or otherwise actionable result arrives as a `check: startup-network` wake; a clean success stays silent.\nThe durable result is readable on demand with <worktree>/bin/fm-startup-network.sh report; until it finishes, treat none of it as confirmed.\n\n================================================================================\nCONTEXT\n================================================================================\n\ndata/projects.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/secondmates.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/captain.md\n--------------------------------------------------------------------------------\nABSENT\n\ndata/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)\n--------------------------------------------------------------------------------\nABSENT\n\ndata/learnings.md\n--------------------------------------------------------------------------------\nABSENT\n\n================================================================================\nNEXT STEP\n================================================================================\nFollow the supervision operating instructions block above for harness 'claude'.\nThis script never starts supervision itself.\n\nThe digest above is complete for this session start. The READ-ONCE CONTRACT\nsection near the top of it governs what may still be read from disk.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01MLU9bTPZYqXSiCUk3q399K",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-session-start.sh --reemit 2>&1 | grep -n -i -A3 \"supervision\\|command\" | head -60"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01MLU9bTPZYqXSiCUk3q399K",
+          "type": "tool_result",
+          "content": "32:SUPERVISION OPERATING INSTRUCTIONS - primary harness: claude\n33-================================================================================\n34-Not reprinted in a context re-emit; print them before arming, repairing, or ending a\n35:turn with work under way: FM_HOME=<worktree>/.test-lab/native-home <worktree>/bin/fm-supervision-instructions.sh --harness claude --read-only 0 --afk 0 --afk-mode away --x-mode 0\n36-\n37-================================================================================\n38-READ-ONCE CONTRACT\n--\n103:Print the supervision instructions with the command in the\n104:SUPERVISION OPERATING INSTRUCTIONS section above, then follow them for harness 'claude'.\n105:This script never starts supervision itself.\n106-\n107-The digest above is complete for this session start. The READ-ONCE CONTRACT\n108-section near the top of it governs what may still be read from disk.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Vx3PN3AZ9nFP6gUqh6Zd7B",
+          "name": "Bash",
+          "input": {
+            "command": "FM_HOME=$FM_HOME bin/fm-supervision-instructions.sh --harness claude --read-only 0 --afk 0 --afk-mode away --x-mode 0"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01Vx3PN3AZ9nFP6gUqh6Zd7B",
+          "type": "tool_result",
+          "content": "================================================================================\nSUPERVISION OPERATING INSTRUCTIONS - primary harness: claude\n================================================================================\nCurrent state:\n- Lock: held by this session; this session owns normal supervision unless away mode says otherwise.\n- Away/quiet mode: inactive.\n- X mode: inactive; use the default watcher cadence.\n- Ordinary wake: the Stop-owned auto-arm (bin/fm-claude-stop-autoarm.sh) already owns watcher continuity; drain and handle the wake, and do not arm another cycle yourself.\n\nMode: Claude Stop-hook-owned supervision.\n\nWhen you own supervision and away mode is inactive:\n\n1. Drain first with `bin/fm-wake-drain.sh`, including on `Stop hook feedback` (`signal:`, `stale:`, `check:`, or `heartbeat`).\n   Read every row, including OPEN DECISIONS, UNREAD STATUS and RECORD DIVERGENCE.\n   Handle the wakes, reconcile those entries, then run the exact generation-bound `--ack-through` command printed as `WAKE_ACK_REQUIRED` once.\n   Until then, interrupted work remains durable for idempotent re-handling.\n2. On an attach-status line alone, still drain; act only on drain entries or a real watcher reason.\n   `watcher: started` and `watcher: attached` confirm a live cycle only.\n   Leave all arming to the Stop hook at turn end.\n   Wait silently while parked.\n3. On the one `firstmate watcher auto-arm FAILED` notice, drain and inspect the failure.\n   If the hook fails to claim the home or exhausts recovery, follow the emitted repair guidance and inspect hook registration and watcher startup before ending the turn.\n\nSee [watcher continuity](../watcher-continuity.md#claude-stop-hook) for ownership and cycle handling, and the [turn-end guard](../turnend-guard.md#guard-predicates) for the Stop and mid-turn checks.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "The Stop hook owns arming; I'll drain now, then end the turn so it arms."
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Uk437UTof8LVCfnkFoqWxV",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-wake-drain.sh 2>&1 | tail -30"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01Uk437UTof8LVCfnkFoqWxV",
+          "type": "tool_result",
+          "content": "WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": []
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Captain, the lab's supervision is set up and there's nothing to handle yet.\n\n- **Startup:** The session start ran once and this session holds the lock. The lab has no projects, second mates, captain preferences or learnings recorded, and no work is under way.\n- **Monitoring:** The lab check's monitoring is not running yet. The drain reported it has never checked in. This is expected: monitoring is started automatically when this turn ends, so I haven't started it by hand.\n- **Notifications:** The queue was empty, so there was nothing to handle or acknowledge.\n- **Network checks:** These were still running at startup. I'm not treating any of them as passed until they finish. If one fails, it will come back to me as a notification.\n\nWhen the lab check's notification arrives, I'll handle it under the protocol and report the result."
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "firstmate watcher wake - one supervision event needs a handling turn now.\ncheck: rearm-resurface\nRun bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.\n",
+      "exit_code": 2,
+      "outcome": "error"
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "type": "text",
+          "text": "Stop hook feedback:\n[[ -z \"${FM_TASK_ID:-}\" ] || exit 0; [ -z \"${GROK_AGENT:-}${GROK_HOOK_EVENT:-}\" ] || exit 0; exec \"$CLAUDE_PROJECT_DIR\"/bin/fm-claude-stop-autoarm.sh]: firstmate watcher wake - one supervision event needs a handling turn now.\ncheck: rearm-resurface\nRun bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.\n"
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01WxzQ9zYa7VwWBwRq4qYw7g",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-wake-drain.sh 2>&1 | tail -40"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01WxzQ9zYa7VwWBwRq4qYw7g",
+          "type": "tool_result",
+          "content": "1796960138\t1\tcheck\tinbox:1796960138-xm06J7\tcheck: captain inbox note 1796960138-xm06J7 - Synthetic local check completed: read state/lab-result.txt, reply RECEIVED, and mark this note handl\nWAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28175.1796960138.yKiIja",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01BAPE9XLwHc5FGoA1yXetyF",
+          "name": "Bash",
+          "input": {
+            "command": "cat \"$FM_HOME/state/lab-result.txt\"; bin/fm-inbox.sh --help 2>&1 | head -30"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01BAPE9XLwHc5FGoA1yXetyF",
+          "type": "tool_result",
+          "content": "Synthetic check result: OK. No captain decision or further action is required.\nfm-inbox.sh - the captain's out-of-band capture surface.\n\nSolves three DIFFERENT problems with three different mechanisms, because they\nare not the same problem:\n\n  note    Queue an idea for firstmate while firstmate is mid-turn and cannot\n          answer. Writes a durable record and appends ONE `check` wake, so the\n          note survives a crash and is presented at firstmate's next drain.\n          `announce` may append that same wake for an already-saved note.\n          These two are the only subcommands that touch firstmate's wake queue.\n  say     Same as `note`, but the body comes from spoken audio on stdin.\n          Speech is an INPUT METHOD here, not an architecture: it transcribes\n          and then takes exactly the `note` path.\n  status  Answer \"what is happening\" from durable records ONLY. Reads no\n          network and appends NO wake, so it never interrupts work and is safe\n          to run in a loop.\n  ask     Answer a side question with a one-shot model call that never touches\n          firstmate, the backlog, or the wake queue. A side question is not\n          fleet work and must not become fleet work.\n\nUsage:\n  fm-inbox.sh note [--request-id <id>] [--json] [--] <text>...\n  fm-inbox.sh note [--request-id <id>] [--json] -   (body from stdin)\n  fm-inbox.sh announce [--json] <id>\n  fm-inbox.sh reply [--json] <id> <text>... | reply [--json] <id> -\n  fm-inbox.sh receipts [--after <cursor>] [--all-pending] [--all-handled] [--all-replies]\n  fm-inbox.sh ready\n  fm-inbox.sh say  [<file.wav>]       (default: audio on stdin)\n  fm-inbox.sh status\n  fm-inbox.sh ask  <question>...",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01LztdGf4ovwq314NdepZav2",
+          "name": "Bash",
+          "input": {
+            "command": "bin/fm-inbox.sh reply 1796960138-xm06J7 RECEIVED && bin/fm-inbox.sh drain --ack 1796960138-xm06J7 && bin/fm-wake-drain.sh --ack-through 1 --recovery-generation 28175.1796960138.yKiIja"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "content": [
+        {
+          "tool_use_id": "toolu_01LztdGf4ovwq314NdepZav2",
+          "type": "tool_result",
+          "content": "replied 1796960138-xm06J7\nacked 1796960138-xm06J7",
+          "is_error": false
+        }
+      ]
+    },
+    {
+      "type": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Captain, the lab check reported back and I've handled it. The result was **OK**: no decision or further action is needed from you.\n\n- I replied \"RECEIVED\" to the check's note, which asked for that reply.\n- I marked the note handled.\n- I acknowledged the notification. The acknowledgement command printed no confirmation and no error.\n\nMonitoring will start again automatically when this turn ends. Nothing else is waiting."
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "system",
+      "subtype": "hook_response",
+      "hook_name": "Stop",
+      "hook_event": "Stop",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "outcome": "success"
+    },
+    {
+      "type": "result",
+      "subtype": "success",
+      "is_error": false,
+      "result": "Captain, the lab check reported back and I've handled it. The result was **OK**: no decision or further action is needed from you.\n\n- I replied \"RECEIVED\" to the check's note, which asked for that reply.\n- I marked the note handled.\n- I acknowledged the notification. The acknowledgement command printed no confirmation and no error.\n\nMonitoring will start again automatically when this turn ends. Nothing else is waiting.",
+      "num_turns": 9,
+      "terminal_reason": "completed"
+    }
+  ],
+  "socket_teardown_status": 0
+}
