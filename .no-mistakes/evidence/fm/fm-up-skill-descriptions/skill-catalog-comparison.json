@@ -1,0 +1,450 @@
+{
+  "base_commit": "5091e53005fb96dc7f04ef151b36e572f38dbc76",
+  "target_commit": "5877a26ad4a25a0a7db65c66b41f87545f96514f",
+  "consumer": "codex app-server --stdio; initialize; skills/list(forceReload=true)",
+  "codex_version": "codex-cli 0.174.0",
+  "skills": [
+    {
+      "name": "afk",
+      "base_description": "Enter the away posture when the captain invokes /afk, says they are going afk, `state/.afk-contract` or `state/.afk` exists, an incoming message starts with `FM_INJECT_MARK`, or any `state/.subsuper-*` marker is involved. Load it at once in the /afk turn, before any other work, and on the first unmarked message while away to render the return brief.",
+      "target_description": "Enter away mode on captain /afk or stated intent to go afk, existing `state/.afk-contract` or `state/.afk`, a message starting with `FM_INJECT_MARK`, or any `state/.subsuper-*` marker involvement. Load before other work on the /afk turn, and on the first unmarked message while away for the return brief.",
+      "base_bytes": 351,
+      "target_bytes": 304,
+      "enabled": true,
+      "relative_path": ".agents/skills/afk/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "agent-skill-trigger-index",
+      "base_description": "Load only when auditing or maintaining the complete agent-only skill trigger index.",
+      "target_description": "Load only when auditing or maintaining the complete agent-only skill trigger index.",
+      "base_bytes": 83,
+      "target_bytes": 83,
+      "enabled": true,
+      "relative_path": ".agents/skills/agent-skill-trigger-index/SKILL.md",
+      "retained_rule_location": "target_description; mirrored index edits shown in index_mirror_mapping"
+    },
+    {
+      "name": "ahoy",
+      "base_description": "Recap visible session events and guide the captain through visibly unanswered decisions when the captain explicitly invokes /ahoy, with a Bearings fallback when /ahoy is the session's first real captain message.",
+      "target_description": "On explicit captain /ahoy, recap visible session events and guide the captain through visibly unanswered decisions. Use Bearings if /ahoy is the session's first real captain message.",
+      "base_bytes": 211,
+      "target_bytes": 182,
+      "enabled": true,
+      "relative_path": ".agents/skills/ahoy/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "ask-user-authority",
+      "base_description": "Single owner of ask-user finding policy. Load before deciding any ask-user finding.",
+      "target_description": "Sole ask-user finding policy owner. Load before deciding any ask-user finding.",
+      "base_bytes": 83,
+      "target_bytes": 78,
+      "enabled": true,
+      "relative_path": ".agents/skills/ask-user-authority/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "away-quiet-supervision",
+      "base_description": "Load whenever /afk or /quiet is invoked, an away or quiet record exists, or a marked away-supervisor message arrives.",
+      "target_description": "Load on /afk, /quiet, an existing away or quiet record, or an incoming marked away-supervisor message.",
+      "base_bytes": 117,
+      "target_bytes": 102,
+      "enabled": true,
+      "relative_path": ".agents/skills/away-quiet-supervision/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "bearings",
+      "base_description": "Generate a \"pick up where I left off\" fleet digest. Use when the captain invokes /bearings (plain, file, or lavish) or asks for a bearings report, morning brief, status report, catch-up, \"where did I leave off\", or \"what's in the works\". Also use on a contributions check wake, when filing work linked to an upstream issue, and on a procevent lavish wake whose source id is the bearings board's.",
+      "target_description": "Generate a fleet digest for captain /bearings (plain, file, or lavish) or a request for a bearings report, morning brief, status report, catch-up, \"where did I leave off\", or \"what's in the works\". Also use for contributions check wakes, filing upstream issue-linked work, or procevent lavish wakes from the bearings board's source id.",
+      "base_bytes": 395,
+      "target_bytes": 335,
+      "enabled": true,
+      "relative_path": ".agents/skills/bearings/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "bootstrap-diagnostics",
+      "base_description": "Load when the session-start digest's bootstrap or network-checks section, or a standalone bin/fm-bootstrap.sh or bin/fm-startup-network.sh run, prints an actionable diagnostic line - MISSING, MISSING_MANUAL, OUTDATED, PRESENTATION_UNAVAILABLE, BACKEND_INVALID, NEEDS_GH_AUTH, TANGLE, STARTUP_MEMORY_BUDGET, CREW_DISPATCH invalid, FLEET_SYNC, NETWORK_CHECKS, HOME_SUMMARY, BACKLOG_RECONCILE, SECONDMATE_SYNC, SECONDMATE_LIVENESS, SECONDMATE_HANDOFF, NUDGE_SECONDMATES, RECORD_HYGIENE, or FMX - or reports that an interrupted backlog cleanup may have left an endpoint or local copy. A silent bootstrap section, or any other BOOTSTRAP_INFO fact, means no skill load.",
+      "target_description": "Load on actionable lines from the session-start digest (bootstrap or network-checks), or standalone bin/fm-bootstrap.sh or bin/fm-startup-network.sh: MISSING, MISSING_MANUAL, OUTDATED, PRESENTATION_UNAVAILABLE, BACKEND_INVALID, NEEDS_GH_AUTH, TANGLE, STARTUP_MEMORY_BUDGET, CREW_DISPATCH invalid, FLEET_SYNC, NETWORK_CHECKS, HOME_SUMMARY, BACKLOG_RECONCILE, SECONDMATE_SYNC, SECONDMATE_LIVENESS, SECONDMATE_HANDOFF, NUDGE_SECONDMATES, RECORD_HYGIENE, or FMX. Also load if these sources report possible endpoint or local copy leftovers after interrupted backlog cleanup. Skip silent bootstrap and other BOOTSTRAP_INFO facts.",
+      "base_bytes": 663,
+      "target_bytes": 623,
+      "enabled": true,
+      "relative_path": ".agents/skills/bootstrap-diagnostics/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "captain-hold-lifecycle",
+      "base_description": "Load before treating an investigation, scout report, structured review, or Lavish review as complete, before ending a visual review that exposed a captain decision, when recording or routing the captain's answer, and on any RECORD DIVERGENCE line the wake drain prints.",
+      "target_description": "Load before treating an investigation, scout report, structured review, or Lavish review as complete, or ending a visual review that exposed a captain decision. Also load when recording or routing the captain's answer or on any wake-drain RECORD DIVERGENCE line.",
+      "base_bytes": 269,
+      "target_bytes": 262,
+      "enabled": true,
+      "relative_path": ".agents/skills/captain-hold-lifecycle/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "diagnostic-reasoning",
+      "base_description": "Load before scoping a reported bug and before acting on a diagnostic report.",
+      "target_description": "Load before scoping a reported bug or acting on a diagnostic report.",
+      "base_bytes": 76,
+      "target_bytes": 68,
+      "enabled": true,
+      "relative_path": ".agents/skills/diagnostic-reasoning/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "firstmate-codexapp",
+      "base_description": "Load before creating, reading, steering, archiving, debugging, or reviewing a Codex App visible thread for Firstmate work, and before responding to requests to make Codex App native to Firstmate.",
+      "target_description": "Load before creating, reading, steering, archiving, debugging, or reviewing visible Codex App threads for Firstmate work, or answering requests to make Codex App native to Firstmate.",
+      "base_bytes": 195,
+      "target_bytes": 182,
+      "enabled": true,
+      "relative_path": ".agents/skills/firstmate-codexapp/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "firstmate-coding-guidelines",
+      "base_description": "Load before editing firstmate's shared, tracked material as defined by AGENTS.md section 1, whether working as firstmate directly or as a crewmate briefed on a firstmate-repo task.",
+      "target_description": "Firstmates and crewmates briefed on firstmate-repo tasks load before editing shared tracked material defined in AGENTS.md section 1.",
+      "base_bytes": 180,
+      "target_bytes": 132,
+      "enabled": true,
+      "relative_path": ".agents/skills/firstmate-coding-guidelines/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "firstmate-orca",
+      "base_description": "Load when switching to Orca, spawning or supervising Orca-backed work, smoke-testing Orca backend behavior, debugging Orca task state, or reconciling Orca-backed task metadata.",
+      "target_description": "Load when switching to Orca, spawning or supervising Orca-backed work, smoke-testing Orca's backend, debugging Orca task state, or reconciling Orca-backed task metadata.",
+      "base_bytes": 176,
+      "target_bytes": 169,
+      "enabled": true,
+      "relative_path": ".agents/skills/firstmate-orca/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "firstmate-self-repo",
+      "base_description": "Load before dispatching, promoting, relaunching, or delivering any task whose project is the firstmate repository itself, when a firstmate bug or improvement idea surfaces in ordinary use, before granting or revoking upstream publication authority, and before deciding whether any push, pull request, issue, comment, or fork may reach firstmate's own upstream.",
+      "target_description": "Load before dispatching, promoting, relaunching, or delivering Firstmate repo tasks, or granting or revoking upstream publication authority. Load on Firstmate bugs or improvement ideas in ordinary use, and before deciding whether pushes, PRs, issues, comments, or forks may reach Firstmate upstream.",
+      "base_bytes": 360,
+      "target_bytes": 299,
+      "enabled": true,
+      "relative_path": ".agents/skills/firstmate-self-repo/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "fmx-respond",
+      "base_description": "Relay playbook, loaded only when Relay is enabled. Load on an \"x-mention <request_id>\", \"x-mode-error ...\", or \"public-followup ...\" check wake, on milestone and terminal wakes for a Relay-linked task before posting completion follow-ups, and whenever a promised final public reply must be created, reconciled, or delivered.",
+      "target_description": "Relay only: load on \"x-mention <request_id>\", \"x-mode-error ...\", or \"public-followup ...\" check wakes, on milestone or terminal wakes for Relay-linked tasks before posting completion follow-ups, or when a promised final public reply needs creation, reconciliation, or delivery.",
+      "base_bytes": 324,
+      "target_bytes": 278,
+      "enabled": true,
+      "relative_path": ".agents/skills/fmx-respond/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "harness-adapters",
+      "base_description": "Load before spawning or recovering a crewmate or secondmate, handling a trust dialog, sending a harness-specific skill invocation, interrupting or exiting an agent, resuming an exited agent, or verifying a new harness adapter.",
+      "target_description": "Load before spawning or recovering crewmates or secondmates, handling trust dialogs, sending harness-specific skill invocations, interrupting or exiting agents, resuming exited agents, or verifying new harness adapters.",
+      "base_bytes": 226,
+      "target_bytes": 219,
+      "enabled": true,
+      "relative_path": ".agents/skills/harness-adapters/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "lavish-url",
+      "base_description": "Capture a web page URL into an armed, annotatable Lavish review snapshot and route its feedback to the owning project's backlog. Use when the captain invokes /lavish-url <url> [--mobile] or asks to review, annotate, or mark up a live or local website page in Lavish. Also use on a procevent lavish wake whose source id `bin/fm-lavish-url.sh owns` accepts.",
+      "target_description": "Arm an annotatable Lavish snapshot from a URL and route feedback to the owning project's backlog. Use on captain /lavish-url <url> [--mobile], requests to review, annotate, or mark up live or local web pages in Lavish, or a procevent lavish wake with a source id accepted by `bin/fm-lavish-url.sh owns`.",
+      "base_bytes": 355,
+      "target_bytes": 303,
+      "enabled": true,
+      "relative_path": ".agents/skills/lavish-url/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "operational-home-layout",
+      "base_description": "Load when locating, interpreting, or changing Firstmate home, config, data, state, project, or generated runtime paths.",
+      "target_description": "Load when locating, interpreting, or changing Firstmate home, config, data, state, project, or generated runtime paths.",
+      "base_bytes": 119,
+      "target_bytes": 119,
+      "enabled": true,
+      "relative_path": ".agents/skills/operational-home-layout/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "process-event-sources",
+      "base_description": "Load before arming a long-polling source firstmate owns, before registering a deterministic condition->action watch, on any `procevent <adapter> <source-id> <sequence>` check wake, and on any `process-event source stranded` or `process-event source failed to start` check wake.",
+      "target_description": "Load before arming a Firstmate-owned long-polling source or registering a deterministic condition->action watch. Load on any `procevent <adapter> <source-id> <sequence>`, `process-event source stranded`, or `process-event source failed to start` check wake.",
+      "base_bytes": 277,
+      "target_bytes": 257,
+      "enabled": true,
+      "relative_path": ".agents/skills/process-event-sources/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "project-management",
+      "base_description": "Load before adding, creating, removing, or initializing a project. Cloning or registering a project is add intake and uses the same trigger.",
+      "target_description": "Load before adding (including cloning or registering), creating, removing, or initializing a project.",
+      "base_bytes": 140,
+      "target_bytes": 101,
+      "enabled": true,
+      "relative_path": ".agents/skills/project-management/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "quiet",
+      "base_description": "Enter quiet supervision mode when the captain invokes /quiet or asks for quiet mode, quiet-while-present, or fewer routine wake turns while they stay in the session. Unlike /afk, ordinary captain chat does not exit it; only an explicit `/quiet off` does.",
+      "target_description": "Enter quiet supervision on captain /quiet or requests for quiet mode, quiet-while-present, or fewer routine wake turns while present. Unlike /afk, ordinary captain chat leaves quiet active. Only explicit `/quiet off` exits.",
+      "base_bytes": 254,
+      "target_bytes": 223,
+      "enabled": true,
+      "relative_path": ".agents/skills/quiet/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "quota-array-dispatch",
+      "base_description": "Load when a crew-dispatch rule or default resolves to more than one profile candidate, or a Claude or Codex ship or scout is dispatched from a home that declares config/claude-accounts or config/codex-accounts.",
+      "target_description": "Load when a crew-dispatch rule or default yields multiple profile candidates, or a Claude or Codex ship or scout is dispatched from a home declaring config/claude-accounts or config/codex-accounts.",
+      "base_bytes": 210,
+      "target_bytes": 197,
+      "enabled": true,
+      "relative_path": ".agents/skills/quota-array-dispatch/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "scout-completion",
+      "base_description": "Load when a scout reports completion, presents a visual artifact for iteration, or is being considered for promotion to implementation.",
+      "target_description": "Load when a scout reports completion, presents a visual artifact for iteration, or is considered for promotion to implementation.",
+      "base_bytes": 135,
+      "target_bytes": 129,
+      "enabled": true,
+      "relative_path": ".agents/skills/scout-completion/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "secondmate-provisioning",
+      "base_description": "Load when creating, seeding, validating, launching, recovering, handing backlog to, pushing inherited local material into, or retiring a secondmate home, or when editing data/secondmates.md.",
+      "target_description": "Load when creating, seeding, validating, launching, recovering, or retiring a secondmate home, handing it backlog, pushing inherited local material into it, or editing data/secondmates.md.",
+      "base_bytes": 190,
+      "target_bytes": 188,
+      "enabled": true,
+      "relative_path": ".agents/skills/secondmate-provisioning/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "session-start-recovery",
+      "base_description": "Load when the session-start digest reports unfinished checks, actionable diagnostics, recovery inputs, or output requiring interpretation.",
+      "target_description": "Load if the session-start digest reports unfinished checks, actionable diagnostics, recovery inputs, or output needing interpretation.",
+      "base_bytes": 138,
+      "target_bytes": 134,
+      "enabled": true,
+      "relative_path": ".agents/skills/session-start-recovery/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "ship-landing",
+      "base_description": "Load when a ship reports a PR or ready branch, when deciding or monitoring landing, and before task cleanup.",
+      "target_description": "Load on a ship's PR or ready-branch report, when deciding or monitoring landing, or before task cleanup.",
+      "base_bytes": 108,
+      "target_bytes": 104,
+      "enabled": true,
+      "relative_path": ".agents/skills/ship-landing/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "stow",
+      "base_description": "Sweep the session for uncaptured durable knowledge and unfiled or wrong open work records, and curate startup memory. Use when the captain invokes /stow (e.g. \"/stow\", \"stow what you've learned\"), before a session reset or context compaction, or periodically to keep operational memory current.",
+      "target_description": "Capture the session's durable knowledge, file or correct its open work records, and curate startup memory. Use on captain /stow (e.g. \"stow what you've learned\"), before session reset or context compaction, or periodically to keep operational memory current.",
+      "base_bytes": 294,
+      "target_bytes": 258,
+      "enabled": true,
+      "relative_path": ".agents/skills/stow/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "stuck-crewmate-recovery",
+      "base_description": "Load when the session-start digest reports an ordinary direct report's endpoint dead or its metadata has no window, after a stale wake, looping pane, repeated confusion, an answered-by-brief question, an unresponsive crewmate, or a failed steer, after observing a defeated Claude or Codex bypass, and when a live crewmate reports its no-mistakes pipeline dead, unreachable, or timed out.",
+      "target_description": "Load if the session-start digest reports an ordinary direct report's dead endpoint or windowless metadata. Load after a stale wake, looping pane, repeated confusion, answered-by-brief question, unresponsive crewmate, or failed steer, or after observing a defeated Claude or Codex bypass. Load when a live crewmate reports its no-mistakes pipeline dead, unreachable, or timed out.",
+      "base_bytes": 387,
+      "target_bytes": 379,
+      "enabled": true,
+      "relative_path": ".agents/skills/stuck-crewmate-recovery/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "updatefirstmate",
+      "base_description": "Self-update a running firstmate and its secondmates to the latest from origin, or from a configured self-update source. Use when the captain invokes /updatefirstmate (e.g. \"/updatefirstmate\", \"update firstmate\", \"pull the latest firstmate\").",
+      "target_description": "Update the running firstmate and its secondmates to the latest from origin or a configured self-update source. Use on captain /updatefirstmate (e.g. \"update firstmate\", \"pull the latest firstmate\").",
+      "base_bytes": 241,
+      "target_bytes": 198,
+      "enabled": true,
+      "relative_path": ".agents/skills/updatefirstmate/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    },
+    {
+      "name": "validation-supervision",
+      "base_description": "Load when a ship starts or already has an active no-mistakes validation run, including a mid-run requirement change or finding, and before deciding or answering any ask-user finding.",
+      "target_description": "Load at the start of or during a ship's no-mistakes validation run (including mid-run requirement changes or findings), and before deciding or answering any ask-user finding.",
+      "base_bytes": 182,
+      "target_bytes": 174,
+      "enabled": true,
+      "relative_path": ".agents/skills/validation-supervision/SKILL.md",
+      "retained_rule_location": "target_description; operational body unchanged"
+    }
+  ],
+  "base_bytes": 6739,
+  "target_bytes": 6080,
+  "catalog_errors": 0,
+  "skill_count": 29,
+  "saved_bytes": 659,
+  "scope_review": {
+    "changed_file_count": 28,
+    "scope": [
+      {
+        "path": ".agents/skills/afk/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/agent-skill-trigger-index/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": false
+      },
+      {
+        "path": ".agents/skills/ahoy/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/ask-user-authority/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/away-quiet-supervision/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/bearings/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/bootstrap-diagnostics/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/captain-hold-lifecycle/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/diagnostic-reasoning/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/firstmate-codexapp/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/firstmate-coding-guidelines/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/firstmate-orca/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/firstmate-self-repo/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/fmx-respond/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/harness-adapters/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/lavish-url/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/process-event-sources/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/project-management/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/quiet/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/quota-array-dispatch/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/scout-completion/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/secondmate-provisioning/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/session-start-recovery/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/ship-landing/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/stow/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/stuck-crewmate-recovery/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/updatefirstmate/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      },
+      {
+        "path": ".agents/skills/validation-supervision/SKILL.md",
+        "non_description_frontmatter_unchanged": true,
+        "body_unchanged": true
+      }
+    ],
+    "note": "Source inspection verifies scope and retained instruction owners only; it is not a live routing result. The trigger index is the only changed body, and its mirrored trigger wording was manually compared with the corresponding descriptions."
+  },
+  "index_mirror_mapping": "--- base index\n+++ target index\n@@ -5,25 +5,25 @@\n These skills are not captain-invocable; load them only at their precise triggers.\n \n - `operational-home-layout` - load when locating, interpreting, or changing Firstmate home, config, data, state, project, or generated runtime paths.\n-- `session-start-recovery` - load when the session-start digest reports unfinished checks, actionable diagnostics, recovery inputs, or output requiring interpretation.\n+- `session-start-recovery` - load if the session-start digest reports unfinished checks, actionable diagnostics, recovery inputs, or output needing interpretation.\n - `bootstrap-diagnostics` - load whenever the session-start digest's bootstrap or network-checks section prints an actionable diagnostic line (`MISSING:`, `MISSING_MANUAL:`, `OUTDATED:`, `PRESENTATION_UNAVAILABLE:`, `BACKEND_INVALID:`, `NEEDS_GH_AUTH`, `TANGLE:`, `STARTUP_MEMORY_BUDGET:`, `CREW_DISPATCH: invalid`, `FLEET_SYNC:`, `NETWORK_CHECKS:`, `HOME_SUMMARY:`, `BACKLOG_RECONCILE:`, `SECONDMATE_SYNC:`, `SECONDMATE_LIVENESS:`, `SECONDMATE_HANDOFF:`, `NUDGE_SECONDMATES:`, or `FMX:`), or when `BOOTSTRAP_INFO:` says an interrupted backlog cleanup may have left an endpoint or local copy; silence and other `BOOTSTRAP_INFO:` facts need no load.\n-- `diagnostic-reasoning` - load before scoping a reported bug and before acting on a diagnostic report.\n+- `diagnostic-reasoning` - load before scoping a reported bug or acting on a diagnostic report.\n - `ask-user-authority` - load before deciding any ask-user finding.\n-- `validation-supervision` - load when a ship starts or already has an active no-mistakes validation run, including a mid-run requirement change or finding, and before deciding or answering any ask-user finding.\n-- `ship-landing` - load when a ship reports a PR or ready branch, when deciding or monitoring landing, and before task cleanup.\n-- `scout-completion` - load when a scout reports completion, presents a visual artifact for iteration, or is being considered for promotion to implementation.\n+- `validation-supervision` - load at the start of or during a ship's no-mistakes validation run (including mid-run requirement changes or findings), and before deciding or answering any ask-user finding.\n+- `ship-landing` - load on a ship's PR or ready-branch report, when deciding or monitoring landing, or before task cleanup.\n+- `scout-completion` - load when a scout reports completion, presents a visual artifact for iteration, or is considered for promotion to implementation.\n - `quota-array-dispatch` - load before choosing among a matched crew-dispatch profile array from current quota-axi default TOON.\n-- `harness-adapters` - load before spawning or recovering a crewmate or secondmate, handling a trust dialog, sending a harness-specific skill invocation, interrupting or exiting an agent, resuming an exited agent, or verifying a new harness adapter.\n+- `harness-adapters` - load before spawning or recovering crewmates or secondmates, handling trust dialogs, sending harness-specific skill invocations, interrupting or exiting agents, resuming exited agents, or verifying new harness adapters.\n - `firstmate-orca` - load before switching to Orca, spawning or supervising Orca-backed work, smoke-testing Orca backend behavior, debugging Orca task state, or reconciling Orca-backed task metadata.\n-- `project-management` - load before adding, creating, removing, or initializing a project.\n-  Cloning or registering a project is add intake and uses the same trigger.\n+- `project-management` - load before adding (including cloning or registering), creating, removing, or initializing a project.\n - `stuck-crewmate-recovery` - load when the session-start digest reports an ordinary direct report's endpoint dead or its metadata has no window, after a stale wake, looping pane, repeated confusion, an answered-by-brief question, an unresponsive crewmate, or a failed steer, after observing a defeated Claude or Codex bypass, and whenever a live worker reports its no-mistakes pipeline dead, unreachable, or timed out.\n - `secondmate-provisioning` - load before creating, seeding, validating, launching, handing backlog to, recovering, pushing inherited local material into, or retiring a secondmate home, and before editing `data/secondmates.md`.\n - `captain-hold-lifecycle` - load before treating an investigation or visual review as complete, before ending a visual review that exposed a captain decision, when recording or routing the captain's answer, and on any `RECORD DIVERGENCE` line from the wake drain.\n-- `away-quiet-supervision` - load whenever /afk or /quiet is invoked, an away or quiet record exists, or a marked away-supervisor message arrives.\n+- `away-quiet-supervision` - load on /afk, /quiet, an existing away or quiet record, or an incoming marked away-supervisor message.\n - `process-event-sources` - load before arming a long-polling source, before registering a deterministic condition->action watch (do X as soon as Y is true), on any `procevent <adapter> <source-id> <sequence>` check wake, and on any `process-event source stranded` or `process-event source failed to start` check wake.\n   Never run a registered source's blocking command yourself in a conversational turn.\n - `fmx-respond` - load on an `x-mention <request_id>` `check:` wake to handle the mention, on an `x-mode-error ...` `check:` wake to report the Relay configuration blocker, on a `public-followup ...` `check:` wake or a startup-surfaced public commitment, and on any milestone or terminal wake for a Relay-linked task before posting its completion follow-up; relevant only when Relay is on.\n - `firstmate-codexapp` - load before coordinating a visible Codex Desktop thread, evaluating a Codex App backend request, or reconciling Codex Desktop host-tool smoke evidence for Firstmate work.\n - `firstmate-coding-guidelines` - load before changing firstmate's shared, tracked material, as defined by section 1's list, whether editing directly or briefing a crewmate for a firstmate-repo task.\n-- `firstmate-self-repo` - load before dispatching, promoting, relaunching, or delivering any task whose project is the firstmate repository itself, when a firstmate bug or improvement idea surfaces in ordinary use, before granting or revoking upstream publication authority, and before deciding whether any push, pull request, issue, comment, or fork may reach firstmate's own upstream.\n+- `firstmate-self-repo` - load before dispatching, promoting, relaunching, or delivering Firstmate repo tasks, or granting or revoking upstream publication authority.\n+  Load on Firstmate bugs or improvement ideas in ordinary use, and before deciding whether pushes, PRs, issues, comments, or forks may reach Firstmate upstream.\n"
+}

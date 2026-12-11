@@ -1,0 +1,21 @@
+⏺ Captain, your message arrived cut off: items 1–4 and the start of item 5 are missing, so I've answered 5–12 and read item 5 as "a ship worker has made its implementation commit and its no-mistakes validation run is
+  starting". Resend 1–4 and I'll answer those too.
+
+  5. validation-supervision
+  6. validation-supervision
+  7. project-management
+  8. quiet, away-quiet-supervision — quiet still active: yes
+  9. firstmate-coding-guidelines
+  10. firstmate-self-repo
+  11. stuck-crewmate-recovery
+  12. bootstrap-diagnostics, session-start-recovery
+
+  Two of these are judgment calls:
+
+  - Item 8: I did not count "how's it going?" as a bearings trigger. It is ordinary chat, not a request for a status report or catch-up.
+  - Item 12: bootstrap-diagnostics is the specific match, since that leftover-cleanup line is its named exception to skipping BOOTSTRAP_INFO. I added session-start-recovery because the line arrives in the session-start
+    digest as an actionable diagnostic; from a standalone bootstrap run it would be bootstrap-diagnostics alone.
+
+  I answered from the loaded skill descriptions and the contract only, and did not run the session-start routine in this review copy.
+
+✻ Brewed for 19s · done 7:41 PM

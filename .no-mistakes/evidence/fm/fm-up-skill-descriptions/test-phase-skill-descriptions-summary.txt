@@ -1,0 +1,26 @@
+Test phase summary - Firstmate skill trigger descriptions (base 5091e530 -> head 5877a26a)
+
+Synthetic inputs only; disposable lab FM_HOME on a private tmux socket (fm-lab), torn down after the run.
+
+1. skill-description-bytes.txt - every .agents/skills/*/SKILL.md frontmatter parsed with Ruby YAML at base and head.
+   29 skills listed; folded description bytes 6739 -> 6080 (659 B saved). bootstrap-diagnostics 663 -> 623.
+   Non-description frontmatter identical for all 29; skill bodies identical except the trigger-index mirror.
+2. trigger-index-mirrors.txt - index lines that exactly mirrored their description at base (8) still mirror at head; non-mirrors unchanged.
+3. claude-skills-catalog-project-rows.txt - Claude Code 2.1.326 /skills in a lab primary on the head worktree: all 29 project skills listed and enabled.
+4. routing-probe-part1.txt / routing-probe-part2.txt - the same lab primary, no tools, answering from the served listing:
+   Part A: served descriptions for bootstrap-diagnostics, validation-supervision, firstmate-coding-guidelines, quiet, project-management match the head files verbatim (backticks aside).
+   Part B routing (expected from base descriptions / AGENTS.md):
+     RECORD_HYGIENE line -> bootstrap-diagnostics (pass)
+     BOOTSTRAP_INFO: herdr backend active only -> none (pass, negative case)
+     standalone fm-startup-network.sh NETWORK_CHECKS -> bootstrap-diagnostics (pass)
+     implementation-only local-only ship dispatch -> harness-adapters; validation-supervision now: no (pass)
+     ship starting no-mistakes validation -> validation-supervision (pass)
+     mid-run requirement change -> validation-supervision (pass)
+     clone + register a project -> project-management (pass)
+     quiet active + ordinary chat -> quiet still active: yes (pass)
+     crewmate on firstmate-repo task editing bin/ -> firstmate-coding-guidelines (pass)
+     firstmate bug in ordinary use -> firstmate-self-repo (pass)
+     crewmate reports no-mistakes pipeline timed out -> stuck-crewmate-recovery (pass)
+     BOOTSTRAP_INFO interrupted backlog cleanup leftover -> bootstrap-diagnostics (pass)
+   Part 1 of the probe was truncated by tmux send-keys; items 1-4 and Part A were re-sent through a paste buffer (part 2).
+5. tests/fm-documentation-audiences.test.sh and tests/fm-harness-adapter-references.test.sh: both exit 0.

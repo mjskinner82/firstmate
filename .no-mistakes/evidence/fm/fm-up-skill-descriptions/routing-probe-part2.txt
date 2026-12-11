@@ -1,0 +1,37 @@
+❯ Lab routing probe, continued. Still no tools and no skill loads. PART A: quote verbatim, each on its own line prefixed with the skill name, the listing description of: bootstrap-diagnostics, validation-supervision,
+  firstmate-coding-guidelines, quiet, project-management. PART B, one line each "N: <project skills to load, or none>": 1) The session-start digest bootstrap section prints RECORD_HYGIENE: 2 stale records. 2) The
+  bootstrap section prints only BOOTSTRAP_INFO: herdr backend active and nothing else. 3) A standalone bin/fm-startup-network.sh run prints NETWORK_CHECKS: github unreachable. 4) You are dispatching a new ship with
+  local-only delivery; it is implementation-only and no no-mistakes validation run exists yet. Give the skills list, then "validation-supervision now: yes/no".
+
+⏺ Captain, here are both parts, answered from the loaded listing only, with no tools or skill loads.
+
+  PART A
+
+  bootstrap-diagnostics: Load on actionable lines from the session-start digest (bootstrap or network-checks), or standalone bin/fm-bootstrap.sh or bin/fm-startup-network.sh: MISSING, MISSING_MANUAL, OUTDATED,
+  PRESENTATION_UNAVAILABLE, BACKEND_INVALID, NEEDS_GH_AUTH, TANGLE, STARTUP_MEMORY_BUDGET, CREW_DISPATCH invalid, FLEET_SYNC, NETWORK_CHECKS, HOME_SUMMARY, BACKLOG_RECONCILE, SECONDMATE_SYNC, SECONDMATE_LIVENESS,
+  SECONDMATE_HANDOFF, NUDGE_SECONDMATES, RECORD_HYGIENE, or FMX. Also load if these sources report possible endpoint or local copy leftovers after interrupted backlog cleanup. Skip silent bootstrap and other
+  BOOTSTRAP_INFO facts.
+
+  validation-supervision: Load at the start of or during a ship's no-mistakes validation run (including mid-run requirement changes or findings), and before deciding or answering any ask-user finding.
+
+  firstmate-coding-guidelines: Firstmates and crewmates briefed on firstmate-repo tasks load before editing shared tracked material defined in AGENTS.md section 1.
+
+  quiet: Enter quiet supervision on captain /quiet or requests for quiet mode, quiet-while-present, or fewer routine wake turns while present. Unlike /afk, ordinary captain chat leaves quiet active. Only explicit /quiet
+  off exits.
+
+  project-management: Load before adding (including cloning or registering), creating, removing, or initializing a project.
+
+  PART B
+
+  1: bootstrap-diagnostics, session-start-recovery
+  2: none
+  3: bootstrap-diagnostics
+  4: harness-adapters — validation-supervision now: no
+
+  Two judgment calls:
+
+  - Item 1: session-start-recovery is included because the line arrives in the session-start digest as an actionable diagnostic, the same reading I used for item 12 last time.
+  - Item 4: I added nothing beyond harness-adapters because the scenario does not say the dispatch matches several worker profiles or declared accounts (quota-array-dispatch), or that it targets the Firstmate repo itself
+    (firstmate-self-repo).
+
+✻ Worked for 12s · done 7:41 PM

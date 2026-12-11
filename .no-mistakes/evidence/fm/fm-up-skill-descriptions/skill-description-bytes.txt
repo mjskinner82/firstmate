@@ -1,0 +1,32 @@
+skill                          invocable  base  head  delta changed meta_same body_same
+afk                            true        351   304    -47 true    true      true
+agent-skill-trigger-index      false        83    83      0 false   true      false
+ahoy                           true        211   182    -29 true    true      true
+ask-user-authority             false        83    78     -5 true    true      true
+away-quiet-supervision         false       117   102    -15 true    true      true
+bearings                       true        395   335    -60 true    true      true
+bootstrap-diagnostics          false       663   623    -40 true    true      true
+captain-hold-lifecycle         false       269   262     -7 true    true      true
+diagnostic-reasoning           false        76    68     -8 true    true      true
+firstmate-codexapp             false       195   182    -13 true    true      true
+firstmate-coding-guidelines    false       180   132    -48 true    true      true
+firstmate-orca                 false       176   169     -7 true    true      true
+firstmate-self-repo            false       360   299    -61 true    true      true
+fmx-respond                    false       324   278    -46 true    true      true
+harness-adapters               false       226   219     -7 true    true      true
+lavish-url                     true        355   303    -52 true    true      true
+operational-home-layout        false       119   119      0 false   true      true
+process-event-sources          false       277   257    -20 true    true      true
+project-management             false       140   101    -39 true    true      true
+quiet                          true        254   223    -31 true    true      true
+quota-array-dispatch           false       210   197    -13 true    true      true
+scout-completion               false       135   129     -6 true    true      true
+secondmate-provisioning        false       190   188     -2 true    true      true
+session-start-recovery         false       138   134     -4 true    true      true
+ship-landing                   false       108   104     -4 true    true      true
+stow                           true        294   258    -36 true    true      true
+stuck-crewmate-recovery        false       387   379     -8 true    true      true
+updatefirstmate                true        241   198    -43 true    true      true
+validation-supervision         false       182   174     -8 true    true      true
+TOTAL base=6739 head=6080 saved=659 skills=29
+agent-only(user-invocable:false) count=22 base=4638 head=4277

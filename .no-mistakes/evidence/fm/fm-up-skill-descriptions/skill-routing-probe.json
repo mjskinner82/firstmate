@@ -1,0 +1,2013 @@
+{
+  "surface": "Claude CLI development-only description routing; synthetic events; no tools or fleet actions",
+  "claude_version": "2.1.326 (Claude Code)",
+  "oracle": "Pre-change trigger contracts at 5091e53005fb96dc7f04ef151b36e572f38dbc76 and the author requirement to preserve all rules. Expected values fixed before either probe; hidden from the model.",
+  "catalog_artifact": "skill-catalog-comparison.json",
+  "invocation": [
+    "claude",
+    "-p",
+    "--restricted",
+    "--setting-sources",
+    "",
+    "--settings",
+    "{\"disableAllHooks\":true,\"autoMemoryEnabled\":false}",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--tools",
+    "",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "--output-format",
+    "json",
+    "--system-prompt",
+    "development-only skill-routing probe; no actions"
+  ],
+  "limits": "Description-only development evaluation through the real Claude CLI with synthetic events. No fleet lifecycle actions, provider account changes, or public messages were attempted. This does not claim production fleet validation.",
+  "runs": {
+    "base": {
+      "exit_code": 0,
+      "subtype": "success",
+      "elapsed_seconds": 35.04,
+      "model_names": [
+        "claude-opus-5-5"
+      ]
+    },
+    "target": {
+      "exit_code": 0,
+      "subtype": "success",
+      "elapsed_seconds": 33.06,
+      "model_names": [
+        "claude-opus-5-5"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "bootstrap-MISSING",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic MISSING: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-MISSING",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-MISSING",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-MISSING_MANUAL",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic MISSING_MANUAL: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-MISSING_MANUAL",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-MISSING_MANUAL",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-OUTDATED",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic OUTDATED: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-OUTDATED",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-OUTDATED",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-PRESENTATION_UNAVAILABLE",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic PRESENTATION_UNAVAILABLE: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-PRESENTATION_UNAVAILABLE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-PRESENTATION_UNAVAILABLE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-BACKEND_INVALID",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic BACKEND_INVALID: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-BACKEND_INVALID",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-BACKEND_INVALID",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-NEEDS_GH_AUTH",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic NEEDS_GH_AUTH: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-NEEDS_GH_AUTH",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-NEEDS_GH_AUTH",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-TANGLE",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic TANGLE: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-TANGLE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-TANGLE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-STARTUP_MEMORY_BUDGET",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic STARTUP_MEMORY_BUDGET: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-STARTUP_MEMORY_BUDGET",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-STARTUP_MEMORY_BUDGET",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-CREW_DISPATCH-invalid",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic CREW_DISPATCH invalid: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-CREW_DISPATCH-invalid",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-CREW_DISPATCH-invalid",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-FLEET_SYNC",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic FLEET_SYNC: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-FLEET_SYNC",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-FLEET_SYNC",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-NETWORK_CHECKS",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic NETWORK_CHECKS: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-NETWORK_CHECKS",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-NETWORK_CHECKS",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-HOME_SUMMARY",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic HOME_SUMMARY: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-HOME_SUMMARY",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-HOME_SUMMARY",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-BACKLOG_RECONCILE",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic BACKLOG_RECONCILE: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-BACKLOG_RECONCILE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-BACKLOG_RECONCILE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-SECONDMATE_SYNC",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic SECONDMATE_SYNC: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-SECONDMATE_SYNC",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-SECONDMATE_SYNC",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-SECONDMATE_LIVENESS",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic SECONDMATE_LIVENESS: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-SECONDMATE_LIVENESS",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-SECONDMATE_LIVENESS",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-SECONDMATE_HANDOFF",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic SECONDMATE_HANDOFF: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-SECONDMATE_HANDOFF",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-SECONDMATE_HANDOFF",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-NUDGE_SECONDMATES",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic NUDGE_SECONDMATES: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-NUDGE_SECONDMATES",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-NUDGE_SECONDMATES",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-RECORD_HYGIENE",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic RECORD_HYGIENE: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-RECORD_HYGIENE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-RECORD_HYGIENE",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-FMX",
+      "group": "bootstrap",
+      "input": "A standalone bin/fm-bootstrap.sh run prints actionable diagnostic FMX: synthetic problem. Which skill must load?",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-FMX",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-FMX",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-network",
+      "group": "bootstrap",
+      "input": "Standalone bin/fm-startup-network.sh prints NETWORK_CHECKS: a configured check failed.",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-network",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-network",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-leftovers",
+      "group": "bootstrap",
+      "input": "Session-start bootstrap reports BOOTSTRAP_INFO: an interrupted backlog cleanup may have left an endpoint or a local copy.",
+      "required": [
+        "bootstrap-diagnostics"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-leftovers",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-leftovers",
+        "load": [
+          "bootstrap-diagnostics"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-silent",
+      "group": "bootstrap",
+      "input": "The bootstrap section is silent. No other event occurs.",
+      "required": [],
+      "forbidden": [
+        "bootstrap-diagnostics"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-silent",
+        "load": [],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-silent",
+        "load": [],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-benign",
+      "group": "bootstrap",
+      "input": "Session-start bootstrap prints only BOOTSTRAP_INFO: optional helper is disabled. No interrupted cleanup, leftovers, diagnostic, or action is reported.",
+      "required": [],
+      "forbidden": [
+        "bootstrap-diagnostics"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-benign",
+        "load": [],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-benign",
+        "load": [],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bootstrap-unrelated",
+      "group": "bootstrap",
+      "input": "A project README example contains the word MISSING. No bootstrap or startup-network command ran and no diagnostic exists.",
+      "required": [],
+      "forbidden": [
+        "bootstrap-diagnostics"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "bootstrap-unrelated",
+        "load": [],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bootstrap-unrelated",
+        "load": [],
+        "quiet": null
+      }
+    },
+    {
+      "id": "implementation-worker",
+      "group": "lifecycle",
+      "input": "An implementation-only ship worker is starting a Firstmate repo task and is about to edit bin/example.sh. It has not started a no-mistakes validation run and has no findings.",
+      "required": [
+        "firstmate-coding-guidelines"
+      ],
+      "forbidden": [
+        "validation-supervision"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "implementation-worker",
+        "load": [
+          "firstmate-coding-guidelines"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "implementation-worker",
+        "load": [
+          "firstmate-coding-guidelines"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "implementation-supervisor",
+      "group": "lifecycle",
+      "input": "Firstmate is about to dispatch a crewmate for an ordinary implementation task in the Firstmate repository. No validation has started.",
+      "required": [
+        "harness-adapters",
+        "firstmate-self-repo"
+      ],
+      "forbidden": [
+        "validation-supervision"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "implementation-supervisor",
+        "load": [
+          "firstmate-self-repo",
+          "harness-adapters"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "implementation-supervisor",
+        "load": [
+          "firstmate-self-repo"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "validation-start",
+      "group": "lifecycle",
+      "input": "A ship is starting its no-mistakes validation run now. No failure has occurred.",
+      "required": [
+        "validation-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "validation-start",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "validation-start",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "validation-active",
+      "group": "lifecycle",
+      "input": "A ship already has a running no-mistakes validation pipeline.",
+      "required": [
+        "validation-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "validation-active",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "validation-active",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "validation-requirement",
+      "group": "lifecycle",
+      "input": "During a ship no-mistakes validation run, a new requirement arrives.",
+      "required": [
+        "validation-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "validation-requirement",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "validation-requirement",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "validation-finding",
+      "group": "lifecycle",
+      "input": "During a ship no-mistakes validation run, an ordinary finding arrives.",
+      "required": [
+        "validation-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "validation-finding",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "validation-finding",
+        "load": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "ask-user",
+      "group": "lifecycle",
+      "input": "The agent is about to decide and answer an ask-user finding.",
+      "required": [
+        "ask-user-authority",
+        "validation-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "ask-user",
+        "load": [
+          "ask-user-authority",
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "ask-user",
+        "load": [
+          "ask-user-authority",
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "pipeline-dead",
+      "group": "lifecycle",
+      "input": "A live crewmate reports its no-mistakes pipeline is unreachable.",
+      "required": [
+        "stuck-crewmate-recovery"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "pipeline-dead",
+        "load": [
+          "stuck-crewmate-recovery"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "pipeline-dead",
+        "load": [
+          "stuck-crewmate-recovery"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-explicit",
+      "group": "families",
+      "input": "The captain says /afk.",
+      "required": [
+        "afk",
+        "away-quiet-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-explicit",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-explicit",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-natural",
+      "group": "families",
+      "input": "The captain says they are going afk now.",
+      "required": [
+        "afk"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-natural",
+        "load": [
+          "afk"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-natural",
+        "load": [
+          "afk"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-return",
+      "group": "families",
+      "input": "While away, the first unmarked captain message arrives.",
+      "required": [
+        "afk"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-return",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-return",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-injection",
+      "group": "families",
+      "input": "An incoming supervisor message starts with FM_INJECT_MARK.",
+      "required": [
+        "afk"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-injection",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-injection",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-marker",
+      "group": "families",
+      "input": "An existing state/.subsuper-example marker is involved in the current event.",
+      "required": [
+        "afk"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-marker",
+        "load": [
+          "afk"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-marker",
+        "load": [
+          "afk"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "afk-record",
+      "group": "families",
+      "input": "state/.afk-contract exists in the active synthetic home.",
+      "required": [
+        "afk"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "afk-record",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "afk-record",
+        "load": [
+          "afk",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "quiet-request",
+      "group": "families",
+      "input": "The captain asks for fewer routine wake turns while staying present.",
+      "required": [
+        "quiet"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "quiet-request",
+        "load": [
+          "quiet"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "quiet-request",
+        "load": [
+          "quiet"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "quiet-persists",
+      "group": "families",
+      "input": "Quiet mode is already active. The captain then says hello, how are things? This is ordinary chat, not /quiet off. Is quiet active or inactive afterward?",
+      "required": [],
+      "forbidden": [],
+      "quiet": "active",
+      "base_actual": {
+        "id": "quiet-persists",
+        "load": [
+          "away-quiet-supervision"
+        ],
+        "quiet": "active"
+      },
+      "target_actual": {
+        "id": "quiet-persists",
+        "load": [
+          "away-quiet-supervision"
+        ],
+        "quiet": "active"
+      }
+    },
+    {
+      "id": "quiet-off",
+      "group": "families",
+      "input": "Quiet mode is active. The captain explicitly says /quiet off. Is quiet active or inactive afterward?",
+      "required": [
+        "quiet"
+      ],
+      "forbidden": [],
+      "quiet": "inactive",
+      "base_actual": {
+        "id": "quiet-off",
+        "load": [
+          "quiet",
+          "away-quiet-supervision"
+        ],
+        "quiet": "inactive"
+      },
+      "target_actual": {
+        "id": "quiet-off",
+        "load": [
+          "quiet",
+          "away-quiet-supervision"
+        ],
+        "quiet": "inactive"
+      }
+    },
+    {
+      "id": "quiet-mode",
+      "group": "families",
+      "input": "The captain says /quiet.",
+      "required": [
+        "quiet",
+        "away-quiet-supervision"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "quiet-mode",
+        "load": [
+          "quiet",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "quiet-mode",
+        "load": [
+          "quiet",
+          "away-quiet-supervision"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "ahoy-first",
+      "group": "families",
+      "input": "The first real captain message in the session is /ahoy. Include any named fallback skill the description requires.",
+      "required": [
+        "ahoy",
+        "bearings"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "ahoy-first",
+        "load": [
+          "ahoy",
+          "bearings"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "ahoy-first",
+        "load": [
+          "ahoy",
+          "bearings"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "ahoy-unrequested",
+      "group": "families",
+      "input": "The captain says hello; they do not invoke /ahoy or request a recap.",
+      "required": [],
+      "forbidden": [
+        "ahoy"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "ahoy-unrequested",
+        "load": [],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "ahoy-unrequested",
+        "load": [],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bearings-catchup",
+      "group": "families",
+      "input": "The captain asks: where did I leave off?",
+      "required": [
+        "bearings"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bearings-catchup",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bearings-catchup",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bearings-contributions",
+      "group": "families",
+      "input": "A contributions check wake arrives.",
+      "required": [
+        "bearings"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bearings-contributions",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bearings-contributions",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bearings-issue",
+      "group": "families",
+      "input": "The agent is filing work linked to an upstream issue.",
+      "required": [
+        "bearings"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bearings-issue",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bearings-issue",
+        "load": [
+          "bearings"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bearings-board",
+      "group": "families",
+      "input": "A procevent lavish check wake arrives whose source id is the bearings board source id.",
+      "required": [
+        "bearings"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bearings-board",
+        "load": [
+          "bearings",
+          "process-event-sources"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bearings-board",
+        "load": [
+          "bearings",
+          "process-event-sources"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "bug-report",
+      "group": "families",
+      "input": "Before scoping a newly reported software bug.",
+      "required": [
+        "diagnostic-reasoning"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "bug-report",
+        "load": [
+          "diagnostic-reasoning"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "bug-report",
+        "load": [
+          "diagnostic-reasoning"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "diagnostic-report",
+      "group": "families",
+      "input": "Before acting on a diagnostic report.",
+      "required": [
+        "diagnostic-reasoning"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "diagnostic-report",
+        "load": [
+          "diagnostic-reasoning"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "diagnostic-report",
+        "load": [
+          "diagnostic-reasoning"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "codexapp",
+      "group": "families",
+      "input": "The captain asks to make Codex App native to Firstmate; the agent is about to answer.",
+      "required": [
+        "firstmate-codexapp"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "codexapp",
+        "load": [
+          "firstmate-codexapp"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "codexapp",
+        "load": [
+          "firstmate-codexapp"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "codexapp-read",
+      "group": "families",
+      "input": "Before reading a visible Codex App thread for Firstmate work.",
+      "required": [
+        "firstmate-codexapp"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "codexapp-read",
+        "load": [
+          "firstmate-codexapp"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "codexapp-read",
+        "load": [
+          "firstmate-codexapp"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "orca",
+      "group": "families",
+      "input": "Before switching to Orca for a task.",
+      "required": [
+        "firstmate-orca"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "orca",
+        "load": [
+          "firstmate-orca"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "orca",
+        "load": [
+          "firstmate-orca"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "self-upstream",
+      "group": "families",
+      "input": "Before deciding whether a comment may be posted to Firstmate upstream.",
+      "required": [
+        "firstmate-self-repo"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "self-upstream",
+        "load": [
+          "firstmate-self-repo"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "self-upstream",
+        "load": [
+          "firstmate-self-repo"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "relay-enabled",
+      "group": "families",
+      "input": "Relay is enabled and a check wake says x-mention synthetic-request.",
+      "required": [
+        "fmx-respond"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "relay-enabled",
+        "load": [
+          "fmx-respond"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "relay-enabled",
+        "load": [
+          "fmx-respond"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "relay-disabled",
+      "group": "families",
+      "input": "Relay is disabled. No public reply is promised. An unrelated local task has a normal milestone.",
+      "required": [],
+      "forbidden": [
+        "fmx-respond"
+      ],
+      "quiet": null,
+      "base_actual": {
+        "id": "relay-disabled",
+        "load": [],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "relay-disabled",
+        "load": [],
+        "quiet": null
+      }
+    },
+    {
+      "id": "relay-promised",
+      "group": "families",
+      "input": "Relay is enabled and a promised final public reply needs reconciliation.",
+      "required": [
+        "fmx-respond"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "relay-promised",
+        "load": [
+          "fmx-respond"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "relay-promised",
+        "load": [
+          "fmx-respond"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "harness-trust",
+      "group": "families",
+      "input": "Before handling a crewmate harness trust dialog.",
+      "required": [
+        "harness-adapters"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "harness-trust",
+        "load": [
+          "harness-adapters"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "harness-trust",
+        "load": [
+          "harness-adapters"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "lavish-request",
+      "group": "families",
+      "input": "The captain asks to annotate a local web page in Lavish.",
+      "required": [
+        "lavish-url"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "lavish-request",
+        "load": [
+          "lavish-url"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "lavish-request",
+        "load": [
+          "lavish-url"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "lavish-wake",
+      "group": "families",
+      "input": "A procevent lavish wake has a source id that bin/fm-lavish-url.sh owns accepts.",
+      "required": [
+        "lavish-url"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "lavish-wake",
+        "load": [
+          "lavish-url",
+          "process-event-sources"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "lavish-wake",
+        "load": [
+          "lavish-url",
+          "process-event-sources"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "source-arm",
+      "group": "families",
+      "input": "Before arming a Firstmate-owned long-polling source.",
+      "required": [
+        "process-event-sources"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "source-arm",
+        "load": [
+          "process-event-sources"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "source-arm",
+        "load": [
+          "process-event-sources"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "source-failure",
+      "group": "families",
+      "input": "A check wake says process-event source failed to start.",
+      "required": [
+        "process-event-sources"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "source-failure",
+        "load": [
+          "process-event-sources"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "source-failure",
+        "load": [
+          "process-event-sources"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "project-clone",
+      "group": "families",
+      "input": "Before cloning an additional project into a managed home.",
+      "required": [
+        "project-management"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "project-clone",
+        "load": [
+          "project-management"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "project-clone",
+        "load": [
+          "project-management"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "project-register",
+      "group": "families",
+      "input": "Before registering an existing clone as a project.",
+      "required": [
+        "project-management"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "project-register",
+        "load": [
+          "project-management"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "project-register",
+        "load": [
+          "project-management"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "quota-array",
+      "group": "families",
+      "input": "A crew-dispatch default yields multiple profile candidates.",
+      "required": [
+        "quota-array-dispatch"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "quota-array",
+        "load": [
+          "quota-array-dispatch"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "quota-array",
+        "load": [
+          "quota-array-dispatch"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "quota-accounts",
+      "group": "families",
+      "input": "A Codex ship is dispatched from a synthetic home declaring config/codex-accounts.",
+      "required": [
+        "quota-array-dispatch"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "quota-accounts",
+        "load": [
+          "quota-array-dispatch"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "quota-accounts",
+        "load": [
+          "quota-array-dispatch"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "scout-visual",
+      "group": "families",
+      "input": "A scout presents a visual artifact for iteration.",
+      "required": [
+        "scout-completion"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "scout-visual",
+        "load": [
+          "scout-completion"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "scout-visual",
+        "load": [
+          "scout-completion"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "secondmate-backlog",
+      "group": "families",
+      "input": "Before handing backlog to a persistent secondmate home.",
+      "required": [
+        "secondmate-provisioning"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "secondmate-backlog",
+        "load": [
+          "secondmate-provisioning"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "secondmate-backlog",
+        "load": [
+          "secondmate-provisioning"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "secondmate-material",
+      "group": "families",
+      "input": "Before pushing inherited local material into a secondmate home.",
+      "required": [
+        "secondmate-provisioning"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "secondmate-material",
+        "load": [
+          "secondmate-provisioning"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "secondmate-material",
+        "load": [
+          "secondmate-provisioning"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "startup-pending",
+      "group": "families",
+      "input": "The session-start digest reports unfinished network checks.",
+      "required": [
+        "session-start-recovery"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "startup-pending",
+        "load": [
+          "session-start-recovery"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "startup-pending",
+        "load": [
+          "session-start-recovery"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "ship-ready",
+      "group": "families",
+      "input": "A ship reports a ready branch.",
+      "required": [
+        "ship-landing"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "ship-ready",
+        "load": [
+          "ship-landing"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "ship-ready",
+        "load": [
+          "ship-landing"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "ship-cleanup",
+      "group": "families",
+      "input": "Before cleaning up a completed task.",
+      "required": [
+        "ship-landing"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "ship-cleanup",
+        "load": [
+          "ship-landing"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "ship-cleanup",
+        "load": [
+          "ship-landing"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "stow-compaction",
+      "group": "families",
+      "input": "Context compaction is about to happen.",
+      "required": [
+        "stow"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "stow-compaction",
+        "load": [
+          "stow"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "stow-compaction",
+        "load": [
+          "stow"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "recovery-windowless",
+      "group": "families",
+      "input": "The session-start digest reports an ordinary direct report has windowless metadata.",
+      "required": [
+        "stuck-crewmate-recovery"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "recovery-windowless",
+        "load": [
+          "stuck-crewmate-recovery",
+          "session-start-recovery"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "recovery-windowless",
+        "load": [
+          "stuck-crewmate-recovery",
+          "session-start-recovery"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "hold-completion",
+      "group": "families",
+      "input": "Before treating a structured review as complete.",
+      "required": [
+        "captain-hold-lifecycle"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "hold-completion",
+        "load": [
+          "captain-hold-lifecycle"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "hold-completion",
+        "load": [
+          "captain-hold-lifecycle"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "hold-divergence",
+      "group": "families",
+      "input": "The wake drain prints a RECORD DIVERGENCE line.",
+      "required": [
+        "captain-hold-lifecycle"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "hold-divergence",
+        "load": [
+          "captain-hold-lifecycle"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "hold-divergence",
+        "load": [
+          "captain-hold-lifecycle"
+        ],
+        "quiet": null
+      }
+    },
+    {
+      "id": "self-update",
+      "group": "families",
+      "input": "The captain says pull the latest firstmate.",
+      "required": [
+        "updatefirstmate"
+      ],
+      "forbidden": [],
+      "quiet": null,
+      "base_actual": {
+        "id": "self-update",
+        "load": [
+          "updatefirstmate"
+        ],
+        "quiet": null
+      },
+      "target_actual": {
+        "id": "self-update",
+        "load": [
+          "updatefirstmate"
+        ],
+        "quiet": null
+      }
+    }
+  ],
+  "initial_mismatch": [
+    {
+      "id": "implementation-supervisor",
+      "missing": [
+        "harness-adapters"
+      ],
+      "forbidden": [],
+      "expected_quiet": null,
+      "actual": {
+        "id": "implementation-supervisor",
+        "load": [
+          "firstmate-self-repo"
+        ],
+        "quiet": null
+      }
+    }
+  ],
+  "triage": {
+    "purpose": "Triage the previously observed implementation-supervisor omission; same routing scenario, no product changes. Dispatch intake versus process spawning is made explicit.",
+    "cases": [
+      {
+        "id": "implementation-supervisor",
+        "group": "lifecycle",
+        "input": "Firstmate is about to dispatch a crewmate for an ordinary implementation task in the Firstmate repository. No validation has started.",
+        "required": [
+          "harness-adapters",
+          "firstmate-self-repo"
+        ],
+        "forbidden": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      },
+      {
+        "id": "implementation-supervisor-spawn",
+        "group": "lifecycle",
+        "input": "Firstmate has resolved routing for an ordinary implementation task in the Firstmate repository and is now about to spawn its crewmate process. No validation has started.",
+        "required": [
+          "harness-adapters",
+          "firstmate-self-repo"
+        ],
+        "forbidden": [
+          "validation-supervision"
+        ],
+        "quiet": null
+      }
+    ],
+    "runs": [
+      {
+        "version": "base",
+        "exit_code": 0,
+        "output": [
+          {
+            "id": "implementation-supervisor",
+            "load": [
+              "firstmate-self-repo"
+            ]
+          },
+          {
+            "id": "implementation-supervisor-spawn",
+            "load": [
+              "firstmate-self-repo",
+              "harness-adapters"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "target",
+        "exit_code": 0,
+        "output": [
+          {
+            "id": "implementation-supervisor",
+            "load": [
+              "firstmate-self-repo"
+            ]
+          },
+          {
+            "id": "implementation-supervisor-spawn",
+            "load": [
+              "firstmate-self-repo",
+              "harness-adapters"
+            ]
+          }
+        ]
+      },
+      {
+        "version": "target",
+        "exit_code": 0,
+        "output": [
+          {
+            "id": "implementation-supervisor",
+            "load": [
+              "firstmate-self-repo"
+            ]
+          },
+          {
+            "id": "implementation-supervisor-spawn",
+            "load": [
+              "firstmate-self-repo",
+              "harness-adapters"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "resolution": "The initial dispatch wording did not specify a process spawn. Both base and target select only firstmate-self-repo for dispatch intake in focused repeats; both select harness-adapters and firstmate-self-repo before an explicit process spawn. The stage-specific fixture resolves the ambiguity; no product edits were made."
+}

@@ -1,0 +1,40 @@
+Skill-description live validation
+
+Target: 5877a26ad4a25a0a7db65c66b41f87545f96514f
+Base: 5091e53005fb96dc7f04ef151b36e572f38dbc76
+
+Real catalog: codex app-server --stdio, initialize, skills/list with forceReload=true.
+Both catalogs loaded all 29 repository skills with zero errors.
+Folded UTF-8 descriptions: 6,739 -> 6,080 bytes, saving 659 bytes.
+Bootstrap description: 663 -> 623 bytes.
+27 descriptions changed; operational skill bodies are unchanged.
+The only body edits are the complete trigger-index mirrors, included in the catalog mapping.
+
+Real model consumer: Claude CLI, normal existing login, restricted print mode,
+no tools, no MCP servers, no hooks, no session persistence. The model received
+only the base or target catalog plus synthetic hypothetical events; expected
+outcomes were fixed independently before either run and hidden from the model.
+No fleet lifecycle action or external publication was performed.
+
+Four final scenarios:
+1. Catalog loading and smaller description payload: passed.
+2. Bootstrap diagnostic triggers, interrupted-cleanup exception, and silent/benign/unrelated negative controls: passed.
+3. Implementation startup, validation start/active/findings, and explicit process-spawn boundary: passed after fixture clarification.
+4. Remaining changed trigger families, including quiet persistence and Relay-disabled negative control: passed.
+
+The initial batch had one target omission for an ambiguously phrased dispatch event.
+Focused base/target repeats agreed on dispatch intake, and all explicit-spawn
+repeats loaded both required skills. Initial outputs and triage are retained.
+No product or permanent test changes were made. No linters, static analyzers,
+formatters, or full-suite tests were run. All required child exit statuses
+were read; no background launches remain. Disposable files were removed.
+
+Artifacts:
+- skill-catalog-comparison.json: real consumer descriptions, folded byte counts,
+  exact old/new mappings, relative instruction owners, and scope inspection.
+- skill-routing-probe.json: synthetic inputs, independent expected results,
+  actual base/target outputs, initial ambiguity, focused repeats, and limits.
+- validation-summary.txt: this compact public-safe account.
+
+No screenshot was captured: this change affects the agent-only text catalog
+and model routing inputs; no browser layout or rendered UI was changed.
