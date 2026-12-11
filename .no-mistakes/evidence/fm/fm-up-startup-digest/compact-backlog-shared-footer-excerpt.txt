@@ -1,0 +1,28 @@
+# Fixture digest: test_backlog_compact_tasks_axi_omits_bodies_and_keeps_metadata (target commit)
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 20; task bodies omitted)
+
+in flight:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  compact-startup,in_flight,ship,firstmate,Compact startup digest,none,captain,captain choice pending
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  held-queued,queued,ship,firstmate,Held queued work,none,captain,captain choice pending
+
+blocked queued:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  blocked-followup,queued,scout,firstmate,Follow compact startup,compact-startup,"-","-"
+
+ready queued (dispatchable now):
+count: 3
+ready[3]{id,state,kind,repo,title}:
+  ready-1,queued,ship,firstmate,"Ready item 1, with \"quotes\" and λ\n... (truncated, 170 chars total)"
+  ready-2,queued,ship,firstmate,Ready item 2
+  ready-3,queued,ship,firstmate,Ready item 3
+ready_public_followups: 0 delivery-ready obligations
+(shown 3 of 3 ready queued item(s))
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+

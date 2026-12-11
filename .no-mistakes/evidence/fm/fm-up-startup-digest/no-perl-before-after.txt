@@ -1,0 +1,56 @@
+# No-Perl startup backlog section (fixture: test_backlog_compact_without_perl_keeps_ready_rows, perl hidden from PATH)
+
+## origin/main 5091e530 (before this PR)
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 20; task bodies omitted)
+
+in flight:
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+
+blocked queued:
+
+ready queued (dispatchable now):
+count: 2
+ready[2]{id,state,kind,repo,title}:
+  ready-1,queued,ship,firstmate,"Ready item 1, with \"quotes\" and λ\n... (truncated, 170 chars total - use show ready-1 --full to see complete text)"
+  ready-2,queued,ship,firstmate,Ready item 2
+ready_public_followups: 0 delivery-ready obligations
+(shown 2 of 2 ready queued item(s))
+Full task bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+
+## 419adf90 (filter without Perl guard - the CI finding): test result
+not ok - without Perl the original truncated ready title must pass through unfiltered (missing: '  ready-1,queued,ship,firstmate,"Ready item 1, with \"quotes\" and λ\n... (truncated, 170 chars total - use show ready-1 --full to see complete text)"')
+## 419adf90 rendered backlog section (entire listing lost, only footer remains):
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+
+## 5be2f2ea target (guarded filter)
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 20; task bodies omitted)
+
+in flight:
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+
+blocked queued:
+
+ready queued (dispatchable now):
+count: 2
+ready[2]{id,state,kind,repo,title}:
+  ready-1,queued,ship,firstmate,"Ready item 1, with \"quotes\" and λ\n... (truncated, 170 chars total - use show ready-1 --full to see complete text)"
+  ready-2,queued,ship,firstmate,Ready item 2
+ready_public_followups: 0 delivery-ready obligations
+(shown 2 of 2 ready queued item(s))
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
+
+## diff origin/main vs target (no-Perl backlog section)
+16c16
+< Full task bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+---
+> Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.

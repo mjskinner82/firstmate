@@ -1,0 +1,27 @@
+Running test_backlog_compact_tasks_axi_omits_bodies_and_keeps_metadata
+ok - compatible tasks-axi backlog rendering drops done rows and keeps every in-flight, held, and blocked row
+Running test_backlog_queued_bound_discloses_its_remainder
+ok - the startup backlog bound cuts only dispatchable queued rows and discloses the remainder exactly
+Running test_backlog_compact_manual_backend_skips_indented_bodies
+ok - manual backlog rendering drops done rows, keeps every held or blocked title line, and bounds the rest
+Running test_backlog_compact_tasks_axi_unavailable_uses_manual_fallback
+ok - unavailable or incompatible tasks-axi falls back to compact manual backlog rendering
+Running test_backlog_compact_title_help_preserves_fields_and_decoys
+ok - the startup title filter preserves following fields and marker-like title text
+Running test_backlog_compact_without_perl_keeps_ready_rows
+ok - without Perl startup preserves the unfiltered ready listing
+Running test_read_once_contract_is_stated_once_before_its_subject
+ok - the read-once contract is stated once, ahead of the sources it governs
+Running test_fleet_digest_empty_fleet
+ok - an empty fleet reports (none) for in-flight tasks and an absent AFK flag
+Running test_lock_refusal_read_only_path
+ok - a lock refusal prints a loud read-only banner, skips every mutating step, and still completes the digest
+Running test_next_step_sources_x_mode_cadence
+ok - session start emits X-mode cadence guidance in the harness supervision block
+Running test_next_step_afk_delegates_to_daemon
+ok - next step delegates watcher ownership to the AFK daemon
+Running test_next_step_quiet_mode_delegates_to_daemon
+ok - next step delegates watcher ownership to the daemon in quiet mode, distinctly from away mode
+Selected fixture scenarios completed.
+
+Independent checks of the emitted fixture CLI output: shared footer occurs once; genuine title hints are removed; quoted commas, escaped text and decoys are preserved; no-Perl output retains both ready rows and records completion; every captured digest retains one READ-ONCE CONTRACT before FLEET STATE and NEXT STEP and omits the generic closing reminder.

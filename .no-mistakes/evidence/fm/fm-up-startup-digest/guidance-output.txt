@@ -1,0 +1,68 @@
+test_read_once_contract_is_stated_once_before_its_subject
+Fixture CLI exit: 0; completion marker present: True
+READ-ONCE CONTRACT
+================================================================================
+Everything below is printed in full for this session start: every state/*.meta,
+a compact data/backlog.md listing, a bounded tail of every state/*.status,
+data/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,
+and data/learnings.md.
+Do NOT re-read any of them after reading this digest, and do NOT bulk-read
+data/backlog.md or state/*.status: re-reading everything defeats the entire
+point of this command.
+
+Go to a source directly only when:
+  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),
+  - its contents looked unparseable or corrupt,
+  - an individual full status log is needed for older wake-event history, or a
+    status line was capped and its tail matters (each task's full log path is
+    printed with its tail),
+  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),
+  - the backlog listing disclosed omitted queued items and this turn needs them,
+  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this
+    turn needs their verdict (bin/fm-startup-network.sh report),
+  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in
+    which case that stage's sources were never emitted and must be reconciled.
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+This script never starts supervision itself.
+
+test_fleet_digest_empty_fleet
+Fixture CLI exit: 0; completion marker present: True
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+This script never starts supervision itself.
+
+test_lock_refusal_read_only_path
+Fixture CLI exit: 0; completion marker present: False
+NEXT STEP
+================================================================================
+This session did not acquire the fleet lock. Stay read-only: do not arm,
+drain, spawn, steer, merge, or repair fleet state from here. Only a session
+with verified fleet-lock ownership may perform mutable follow-up.
+
+test_next_step_sources_x_mode_cadence
+Fixture CLI exit: 0; completion marker present: True
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+X mode is active, so the emitted block's cadence instruction applies.
+This script never starts supervision itself.
+
+test_next_step_afk_delegates_to_daemon
+Fixture CLI exit: 0; completion marker present: True
+NEXT STEP
+================================================================================
+Away mode is active. Follow the supervision operating instructions block above:
+load /afk and ensure the daemon is running, because the daemon owns watcher
+supervision.
+
+test_next_step_quiet_mode_delegates_to_daemon
+Fixture CLI exit: 0; completion marker present: True
+NEXT STEP
+================================================================================
+Quiet mode is active. Follow the supervision operating instructions block above:
+load /quiet and ensure the daemon is running, because the daemon owns
+watcher supervision. Ordinary captain chat does not exit it; only an
+explicit /quiet off does.

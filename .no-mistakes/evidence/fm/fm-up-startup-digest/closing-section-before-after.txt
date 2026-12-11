@@ -1,0 +1,34 @@
+# NEXT STEP closing section, same no-Perl fixture world shape
+## origin/main 5091e530
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+This script never starts supervision itself.
+
+The digest above is complete for this session start. The READ-ONCE CONTRACT
+section near the top of it governs what may still be read from disk.
+
+## target 5be2f2ea
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+This script never starts supervision itself.
+
+## per-digest counts at target (footer / old closing reminder / READ-ONCE CONTRACT / NEXT STEP header)
+test_backlog_compact_manual_backend_skips_indented_bodies footer=1 old_closing=0 contract=1 next_step=1
+test_backlog_compact_tasks_axi_omits_bodies_and_keeps_metadata footer=1 old_closing=0 contract=1 next_step=1
+test_backlog_compact_tasks_axi_unavailable_uses_manual_fallback footer=1 old_closing=0 contract=1 next_step=1
+test_backlog_compact_title_help_preserves_fields_and_decoys footer=1 old_closing=0 contract=1 next_step=1
+test_backlog_compact_without_perl_keeps_ready_rows footer=1 old_closing=0 contract=1 next_step=1
+test_backlog_queued_bound_discloses_its_remainder footer=1 old_closing=0 contract=1 next_step=1
+test_lock_refusal_read_only_path footer=0 old_closing=0 contract=1 next_step=1
+test_next_step_afk_delegates_to_daemon footer=0 old_closing=0 contract=1 next_step=1
+test_next_step_quiet_mode_delegates_to_daemon footer=0 old_closing=0 contract=1 next_step=1
+test_next_step_sources_x_mode_cadence footer=0 old_closing=0 contract=1 next_step=1
+test_output_ordering_diagnostics_lead footer=0 old_closing=0 contract=1 next_step=1
+test_read_once_contract_is_stated_once_before_its_subject footer=0 old_closing=0 contract=1 next_step=1
+test_reemit_fits_the_hook_output_cap_and_points_to_bulky_sections footer=1 old_closing=0 contract=1 next_step=1
+
+## title-edges test against origin/main (expected to fail: no title-hint trimming before this PR)
+ok - without Perl startup preserves the unfiltered ready listing
+not ok - trimming a title hint changed the marker or following hold fields (missing: '  truncated-title,in_flight,ship,firstmate,"Long title\n... (truncated, 170 chars total)",none,captain,"choice pending, needs review"')

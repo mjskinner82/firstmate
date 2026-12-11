@@ -1,0 +1,29 @@
+# Selected tests from tests/fm-session-start.test.sh at target commit 5be2f2ea (isolated new_world fake homes, fake tasks-axi fixtures)
+=== RUN test_backlog_compact_tasks_axi_omits_bodies_and_keeps_metadata
+ok - compatible tasks-axi backlog rendering drops done rows and keeps every in-flight, held, and blocked row
+=== RUN test_backlog_compact_title_help_preserves_fields_and_decoys
+ok - the startup title filter preserves following fields and marker-like title text
+=== RUN test_backlog_compact_without_perl_keeps_ready_rows
+ok - without Perl startup preserves the unfiltered ready listing
+=== RUN test_backlog_queued_bound_discloses_its_remainder
+ok - the startup backlog bound cuts only dispatchable queued rows and discloses the remainder exactly
+=== RUN test_backlog_compact_manual_backend_skips_indented_bodies
+ok - manual backlog rendering drops done rows, keeps every held or blocked title line, and bounds the rest
+=== RUN test_backlog_compact_tasks_axi_unavailable_uses_manual_fallback
+ok - unavailable or incompatible tasks-axi falls back to compact manual backlog rendering
+=== RUN test_read_once_contract_is_stated_once_before_its_subject
+ok - the read-once contract is stated once, ahead of the sources it governs
+=== RUN test_output_ordering_diagnostics_lead
+ok - digest sections are ordered safety-preamble first, live fleet state before curated memory
+=== RUN test_lock_refusal_read_only_path
+ok - a lock refusal prints a loud read-only banner, skips every mutating step, and still completes the digest
+=== RUN test_next_step_sources_x_mode_cadence
+ok - session start emits X-mode cadence guidance in the harness supervision block
+=== RUN test_next_step_afk_delegates_to_daemon
+ok - next step delegates watcher ownership to the AFK daemon
+=== RUN test_next_step_quiet_mode_delegates_to_daemon
+ok - next step delegates watcher ownership to the daemon in quiet mode, distinctly from away mode
+=== RUN test_reemit_fits_the_hook_output_cap_and_points_to_bulky_sections
+ok - --reemit stays under the hook output cap, keeps the safety lines inline, and points to each bulky section
+# selected fm-session-start tests: all assertions passed
+(stderr 'perl: command not found' x3 from bin/fm-hold-reason-lib.sh during the no-Perl case omitted here; pre-existing, also emitted on origin/main)

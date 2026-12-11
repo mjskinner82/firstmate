@@ -1,0 +1,35 @@
+# Fixture digest: test_backlog_compact_title_help_preserves_fields_and_decoys (target commit, Perl present)
+# Fake tasks-axi in_flight rows fed in (verbatim):
+  truncated-title,in_flight,ship,firstmate,"Long title\n... (truncated, 170 chars total - use show truncated-title --full to see complete text)",none,captain,"choice pending, needs review"
+  marker-lookalike,in_flight,ship,firstmate,"Decoy title\n... (truncated, 170 chars total - use show other-task --full to see complete text)",none,"-","-"
+  literal-backslash,in_flight,ship,firstmate,"Literal \\n... (truncated, 170 chars total - use show literal-backslash --full to see complete text)",none,"-","-"
+
+# Rendered startup backlog section:
+compact backlog listing (tasks-axi; done rows omitted; every in-flight, held, and blocked row shown in full; ready queued bounded to 20; task bodies omitted)
+
+in flight:
+count: 3
+tasks[3]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  truncated-title,in_flight,ship,firstmate,"Long title\n... (truncated, 170 chars total)",none,captain,"choice pending, needs review"
+  marker-lookalike,in_flight,ship,firstmate,"Decoy title\n... (truncated, 170 chars total - use show other-task --full to see complete text)",none,"-","-"
+  literal-backslash,in_flight,ship,firstmate,"Literal \\n... (truncated, 170 chars total - use show literal-backslash --full to see complete text)",none,"-","-"
+
+held (captain- or time-gated; an in-flight item that is also held appears in both groups):
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  held-queued,queued,ship,firstmate,Held queued work,none,captain,captain choice pending
+
+blocked queued:
+count: 1
+tasks[1]{id,state,kind,repo,title,blocked_by,hold_kind,hold_reason}:
+  blocked-followup,queued,scout,firstmate,Follow compact startup,compact-startup,"-","-"
+
+ready queued (dispatchable now):
+count: 2
+ready[2]{id,state,kind,repo,title}:
+  ready-1,queued,ship,firstmate,"Ready item 1, with \"quotes\" and λ\n... (truncated, 170 chars total)"
+  ready-2,queued,ship,firstmate,Ready item 2
+ready_public_followups: 0 delivery-ready obligations
+(shown 2 of 2 ready queued item(s))
+Full task titles and bodies remain available on demand: bin/fm-tasks-axi.sh show <id> --full when compatible tasks-axi is available, or data/backlog.md.
+
