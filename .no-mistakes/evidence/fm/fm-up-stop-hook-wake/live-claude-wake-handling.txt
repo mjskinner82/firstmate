@@ -1,0 +1,51 @@
+# Real Claude Code 2.1.326 primary, real tracked .claude/settings.json hooks, isolated project clone + FM_HOME.
+# Prompt did NOT describe the wake protocol; only the Stop-hook feedback told the model what to do.
+# Driver: live-claude-wake.sh in this directory.
+
+## Prompt
+PROMPT='Reply with exactly READY and stop. Later turns may begin with Stop hook feedback from this project; when one does, follow that feedback exactly with the Bash tool, then reply with one short line and stop.'
+
+## Stop hook feedback delivered to Claude (from stream-json transcript)
+Stop hook feedback:
+[[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-claude-stop-autoarm.sh]: firstmate watcher wake - one supervision event needs a handling turn now.
+stale: lab-window-1 actionable
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+Stop hook feedback:
+[[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-claude-stop-autoarm.sh]: firstmate watcher wake - one supervision event needs a handling turn now.
+stale: lab-window-2 actionable
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+## Model actions in order (stream-json assistant blocks)
+TEXT: READY
+TOOL: bin/fm-wake-drain.sh
+TOOL: bin/fm-wake-drain.sh --ack-through 42 --recovery-generation lab-gen-2
+TEXT: Captain, shipshape.
+TOOL: bin/fm-wake-drain.sh
+TOOL: bin/fm-wake-drain.sh --ack-through 43 --recovery-generation lab-gen-3
+TEXT: Captain, shipshape.
+session result=success turns=7
+
+## Bash commands seen by the PreToolUse logger (state/tool-calls.log)
+bin/fm-wake-drain.sh
+bin/fm-wake-drain.sh --ack-through 42 --recovery-generation lab-gen-2
+bin/fm-wake-drain.sh
+bin/fm-wake-drain.sh --ack-through 43 --recovery-generation lab-gen-3
+
+## Drain fixture record (state/drain-ran; "drain 1" is the SessionStart hook drain)
+drain 1
+drain 2
+ack --ack-through 42 --recovery-generation lab-gen-2
+drain 3
+ack --ack-through 43 --recovery-generation lab-gen-3
+
+## Hook-owned arm cycles (state/arm-ran)
+arm-run=1
+arm-run=2
+arm-run=3
+arm-run=4
+
+## Checks
+PASS: model issued zero fm-watch-arm.sh commands
+PASS: each wake drained then acknowledged with the exact printed WAKE_ACK_REQUIRED command
+PASS: 2 rewakes carried the new one-line reminder

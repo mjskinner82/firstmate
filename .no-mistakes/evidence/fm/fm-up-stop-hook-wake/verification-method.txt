@@ -1,0 +1,47 @@
+Executed checks and method
+
+Baseline (completed exit 0):
+TMPDIR="$PWD/.test-phase/tmp" bash bin/fm-test-run.sh tests/fm-claude-stop-autoarm.test.sh
+
+Live primary setup (completed exit 0):
+python3 .test-phase/live-setup.py
+- bash bin/fm-lab-home.sh create "$LAB"
+- Copy unmodified bin/ into the lab, link its AGENTS.md to the tracked contract,
+  and initialize a disposable standalone Git root for primary-scope detection.
+- bash bin/fm-lab-home.sh tmux-dir "$LAB"
+- Launch actual claude on tmux -L fm-lab, with a nonzero 120x40 grid.
+- Clear inherited fleet overrides and gate bypasses. FM_HOME selects only the lab.
+- CLI: claude --restricted --tools Bash --allowedTools Bash --strict-mcp-config
+  --settings "$LAB/hooks.json" --model haiku --effort low
+- SessionStart calls the real fm-lock.sh. An asyncRewake Stop hook captures and
+  forwards the unchanged real fm-claude-stop-autoarm.sh result.
+- Give Claude the isolated validation prompt; append synthetic status records.
+- Confirm emitted hook messages, model tool-call order, handled.log, and queue.
+- Inject and restore file permissions only on the disposable watcher copy.
+- Register a synthetic no-output custom check to keep supervision needed without
+  claiming a real worker. Enable the real host and write its away record through
+  fm-afk-contract.sh, then inject an unusable queue row and a synthetic signal.
+
+Independent live durability check (final drive completed exit 0):
+bash .test-phase/drain-live.sh
+- Append two distinct signal records using the actual wake library API.
+- Drain twice without acknowledgement, compare the two stable presented rows,
+  and read back both durable queue rows.
+- Record handling; append a newer third row; execute the printed acknowledgement.
+- Read back exactly the newer unhandled row.
+- An initial fixture comparison incorrectly compared one-time annotations too;
+  it was corrected to compare the queue-row contract and the full scenario reran.
+
+Away fixture setup was corrected to include the tracked dispatch-module library
+before the final unknown-scope recovery drive. No product or permanent test file
+was changed.
+
+Teardown (completed exit 0):
+python3 .test-phase/stop-lab.py
+- Unregister custom check; stop only the recorded disposable host and private
+  tmux server; call the real fm-watch-arm.sh --stop for the lab.
+- Verify no processes naming the lab remain; run fm-lab-home.sh teardown.
+
+Evidence is captured stderr, actual model tool calls, and persisted queue state.
+No screenshot: the changed contract is hook stderr delivered to Claude; it has
+no browser layout. Operator desktop contents were not captured.

@@ -1,0 +1,34 @@
+# Real bin/fm-claude-stop-autoarm.sh driven in disposable FM_HOMEs (synthetic arm/host fixtures)
+# Target commit 4a38351d. Driver: stop-hook-drive.sh in this directory.
+
+=== ordinary wake (plain arm) ===
+exit=2 (2 = Claude asyncRewake wakes the model)
+--- hook stderr (delivered to Claude as Stop hook feedback) ---
+firstmate watcher wake - one supervision event needs a handling turn now.
+stale: lab-window actionable
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+--- end ---
+
+=== ordinary wake whose handling successor failed ===
+exit=2 (2 = Claude asyncRewake wakes the model)
+--- hook stderr (delivered to Claude as Stop hook feedback) ---
+firstmate watcher wake - one supervision event needs a handling turn now.
+signal: task.status done: lab peer cycle ended
+The handling successor pid=7254 did not confirm a live watcher (watcher: FAILED - no live watcher with a fresh beacon); this handling turn runs uncovered until the next turn end re-arms.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+--- end ---
+
+=== host hand-back under the away-posture record ===
+exit=2 (2 = Claude asyncRewake wakes the model)
+--- hook stderr (delivered to Claude as Stop hook feedback) ---
+firstmate watcher wake - one supervision event needs a handling turn now.
+signal: lab.status
+supervision-host: the away session could not take this wake: lab; this wake is yours
+This wake comes from automatic supervision under the away-posture record, not from the captain: it is not a return, so handle it under the away posture.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+--- end ---
+
+=== reminder size (bytes incl. newline) ===
+base 5091e530 reminder line: 383
+this change reminder line:  147  (91-byte drain/handle/ack sentence + space + 54-byte "Do not run bin/fm-watch-arm.sh after an ordinary wake." + newline)
+saving per ordinary wake:   236 (issue estimated 291 assuming a guard replaced the prohibition text; the guard was declined, so the prohibition line is kept)

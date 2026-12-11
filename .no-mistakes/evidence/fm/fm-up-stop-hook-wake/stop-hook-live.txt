@@ -1,0 +1,76 @@
+Stop-hook live product evidence, 2026-12-10 Pacific
+
+Surface: real Claude Code 2.1.326 in a private tmux session, 120 columns by 40 rows.
+The primary used the existing login. Its FM_HOME, source copy, and all synthetic
+records were disposable. The real Stop hook, watcher, arm, drain, and supervision
+host executed; none was replaced with a fake. No operator fleet home was used.
+
+Oracle: the requested ordinary-wake trim keeps drain -> handle every presented
+row -> printed acknowledgement, the no-manual-arm reminder, and distinct
+successor-failure and away notices. The recorded decision declines a new
+enforcement guard; this run does not claim that manual arming is blocked.
+
+ORDINARY WAKE
+The real CLI received this completed Stop hook result (exit 2, stdout empty):
+firstmate watcher wake - one supervision event needs a handling turn now.
+signal: <LAB>/state/live.status
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+Actual model Bash calls, in transcript order:
+2026-12-11T02:54:45.199Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+2026-12-11T02:54:49.246Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957680	2	signal	live.status	handled: read presented signal row for state/live.status (seq 2); recorded as handled before ack" >> state/handled.log && tail -n 1 state/handled.log
+2026-12-11T02:54:50.553Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh --ack-through 2 --recovery-generation <GENERATION>
+
+Persisted first handling record:
+1796957680	2	signal	live.status	handled: read presented signal row for state/live.status (seq 2); recorded as handled before ack
+
+SUCCESSOR STARTUP FAILURE
+Fault injection: chmod 000 on the disposable bin/fm-watch.sh after the existing
+watcher was running, then append a synthetic status. The running predecessor
+delivered its event; the successor encountered real execute-permission denial.
+Completed hook result (exit 2, stdout empty):
+firstmate watcher wake - one supervision event needs a handling turn now.
+signal: <LAB>/state/live.status
+The handling successor pid=<PID> did not confirm a live watcher (watcher: FAILED - watcher cycle exited 126 without an actionable reason); this handling turn runs uncovered until the next turn end re-arms.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+The model recorded the successor failure before acknowledging that wake:
+1796957751	7	signal	live.status	handled: read presented needs-decision row for live.status (seq 7) and its open decision [key=default]; left open for operator, no answer supplied; noted hook report that successor pid=<PID> did not confirm a live watcher (exit 126), and did not run watch-arm per instructions; recorded before ack
+
+The fixture file was restored to mode 755. The real watcher recovered and
+subsequently delivered further events. Its source bytes match the tracked file.
+
+AWAY HAND-BACK
+The real supervision host ran with an away record created through
+fm-afk-contract.sh. A deliberately malformed synthetic queue row forced the
+unknown-scope recovery boundary. The real dispatch module was installed in the
+fixture before this final drive. Completed hook result (exit 2, stdout empty):
+firstmate watcher wake - one supervision event needs a handling turn now.
+signal: <LAB>/state/live.status
+supervision-host: the away session could not take this wake: a queued wake could not be read or resolved to a task record, so its scope is unknown; this wake is yours
+This wake comes from automatic supervision under the away-posture record, not from the captain: it is not a return, so handle it under the away posture.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+Model commands handling recovery and the subsequent valid row:
+2026-12-11T02:58:03.821Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+2026-12-11T02:58:08.372Z
+$ cd "$FM_HOME" && printf '%s\n' "0	0	queue	malformed	handled: drain retired one unusable queue row (malformed synthetic row for away-handback recovery) that carried no sequence; no task scope could be resolved; noted new open decision [key=away-recovery] (synthetic recovery hand-back), left open for operator; no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 0 --recovery-generation <GENERATION>
+2026-12-11T02:58:15.052Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+2026-12-11T02:58:17.840Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957891	13	signal	live.status	handled: read presented needs-decision row for live.status (seq 13) restating open decision [key=away-recovery]; open decisions [key=default], [key=host-switch], [key=away-notice] also remain; all four left open for operator, no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 13 --recovery-generation <GENERATION>
+
+FINAL READBACK
+The real drain retired the malformed row; the valid row was handled and
+acknowledged. Final queue size: 0 bytes. Full Bash-call evidence is retained in
+model-commands.txt. The only mention of fm-watch-arm.sh in a model command was
+an ls diagnostic listing that file; no model command executed the arm.
+
+CLEANUP
+Unregistered the synthetic custom check. Stopped the identity-matched host,
+private tmux server, watcher, and remaining arm processes. A bounded process
+inventory confirmed no processes naming the disposable lab remained.

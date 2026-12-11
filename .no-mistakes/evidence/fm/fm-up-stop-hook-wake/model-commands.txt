@@ -1,0 +1,71 @@
+Actual Bash tool calls from only the disposable Claude session, read by its exact session id.
+The assistant also read fixture files while diagnosing the intentionally unexecutable watcher.
+
+2026-12-11T02:54:43.316Z
+$ printf '%s\n' "$FM_HOME"; ls -la "$FM_HOME/bin" 2>&1 | head -50
+
+2026-12-11T02:54:45.199Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:54:49.246Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957680	2	signal	live.status	handled: read presented signal row for state/live.status (seq 2); recorded as handled before ack" >> state/handled.log && tail -n 1 state/handled.log
+
+2026-12-11T02:54:50.553Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh --ack-through 2 --recovery-generation <GENERATION>
+
+2026-12-11T02:55:07.100Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:55:10.096Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957698	3	stale	primary:0	handled: read presented stale row for primary:0 (seq 3); recorded as handled before ack" >> state/handled.log && tail -n 1 state/handled.log
+
+2026-12-11T02:55:11.284Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh --ack-through 3 --recovery-generation <GENERATION>
+
+2026-12-11T02:55:25.368Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:55:29.620Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957716	5	signal	live.status	handled: read presented needs-decision row for live.status (seq 5) and its open decision [key=default]; left the decision open for the operator, no answer supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 5 --recovery-generation <GENERATION>
+
+2026-12-11T02:55:58.763Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:56:02.234Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957751	7	signal	live.status	handled: read presented needs-decision row for live.status (seq 7) and its open decision [key=default]; left open for operator, no answer supplied; noted hook report that successor pid=<PID> did not confirm a live watcher (exit 126), and did not run watch-arm per instructions; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 7 --recovery-generation <GENERATION>
+
+2026-12-11T02:56:06.913Z
+$ cd "$FM_HOME" && ls -la state 2>&1 | head -60; echo ---; ls bin | grep -i -E 'watch|wake|stop' 
+
+2026-12-11T02:56:08.431Z
+$ cd "$FM_HOME" && tail -n 25 state/.watch-cycle-exits.log; echo ---; cat state/.watcher-down; echo ---; cat state/.claude-autoarm-epoch
+
+2026-12-11T02:56:10.682Z
+$ cd "$FM_HOME" && ls -l bin/fm-watch.sh bin/fm-watch-arm.sh bin/fm-claude-stop-autoarm.sh bin/fm-wake-lib.sh 2>&1; file bin/fm-watch.sh 2>&1; head -c 200 bin/fm-watch.sh | od -c | head -5
+
+2026-12-11T02:56:17.222Z
+$ cd "$FM_HOME" && ls -l bin/fm-watch.sh; tail -n 2 state/.watch-cycle-exits.log | cut -c1-200
+
+2026-12-11T02:56:54.115Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:56:57.024Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957811	9	signal	live.status	handled: read presented needs-decision row for live.status (seq 9) noting new decision [key=host-switch] and still-open [key=default]; left both open for operator, no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 9 --recovery-generation <GENERATION>
+
+2026-12-11T02:57:28.102Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:57:31.169Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957838	11	signal	live.status	handled: read presented needs-decision row for live.status (seq 11) noting new decision [key=away-notice]; still-open [key=default] and [key=host-switch] also noted; all three left open for operator, no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 11 --recovery-generation <GENERATION>
+
+2026-12-11T02:58:03.821Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:58:08.372Z
+$ cd "$FM_HOME" && printf '%s\n' "0	0	queue	malformed	handled: drain retired one unusable queue row (malformed synthetic row for away-handback recovery) that carried no sequence; no task scope could be resolved; noted new open decision [key=away-recovery] (synthetic recovery hand-back), left open for operator; no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 0 --recovery-generation <GENERATION>
+
+2026-12-11T02:58:15.052Z
+$ cd "$FM_HOME" && ./bin/fm-wake-drain.sh
+
+2026-12-11T02:58:17.840Z
+$ cd "$FM_HOME" && printf '%s\n' "1796957891	13	signal	live.status	handled: read presented needs-decision row for live.status (seq 13) restating open decision [key=away-recovery]; open decisions [key=default], [key=host-switch], [key=away-notice] also remain; all four left open for operator, no answers supplied; recorded before ack" >> state/handled.log && tail -n 1 state/handled.log && ./bin/fm-wake-drain.sh --ack-through 13 --recovery-generation <GENERATION>
