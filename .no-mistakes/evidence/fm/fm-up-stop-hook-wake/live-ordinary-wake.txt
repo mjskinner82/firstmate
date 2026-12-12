@@ -1,0 +1,18 @@
+BASH: cat .wake-validation/bootstrap.sh; bash .wake-validation/bootstrap.sh
+registered: state/fixture.check.sh
+SYNTHETIC_FIXTURE_READY
+Stop hook feedback:
+[[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-claude-stop-autoarm.sh]: firstmate watcher wake - one supervision event needs a handling turn now.
+check: rearm-resurface
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+BASH: bin/fm-wake-drain.sh
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 10 --recovery-generation <lab-recovery-generation>
+BASH: F=<lab-home>/handled.log; for l in alpha beta gamma delta epsilon zeta eta theta iota kappa; do echo $l >> $F; done; cat $F; bin/fm-wake-drain.sh --ack-through 10 --recovery-generation <lab-recovery-generation> && bin/fm-check-unregister.sh fixture
+unregistered: state/fixture.check.sh
+HANDLED: alpha beta gamma delta epsilon zeta eta theta iota kappa
+CLAUDE_EXIT: 0
+.wake-queue: EMPTY
+.watcher-down: acked:handling:<lab-recovery-generation>
+.claude-autoarm-epoch: outcome=rewake
+VERIFIED: exactly ten labels handled once; issued acknowledgement matches the drain output; no model-issued arm; queue empty.

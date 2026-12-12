@@ -1,39 +1,21 @@
-Real local fm-wake-lib.sh append API and fm-wake-drain.sh CLI.
-Oracle: an unacknowledged row remains durable; a printed sequence-bound acknowledgement consumes only the handled prefix.
-Input: two separate synthetic status rows, followed by a newer third row.
+Real local fm-wake-drain.sh with synthetic queue rows, isolated marked lab home.
 
-$ bin/fm-wake-drain.sh (first presentation, no acknowledgement)
-1796957837	1	signal	first.status	signal: first.status
-1796957837	2	signal	second.status	signal: second.status
-wake annotation: latest wake-EVENT observed at drain, not current state: first.status: needs-decision: [key=fixture-one] synthetic row one
-wake annotation: latest wake-EVENT observed at drain, not current state: second.status: needs-decision: [key=fixture-two] synthetic row two
-OPEN DECISIONS (still open, folded from the durable status logs - not just the latest line):
-first [key=fixture-one] needs-decision: synthetic row one
-second [key=fixture-two] needs-decision: synthetic row two
-OPEN DECISIONS: close one by answering it: bin/fm-send.sh <task> --resolve-key <key> '<answer>'
-OPEN DECISIONS: <key> is the [key=...] printed before the verb; a token inside a note is prose, not a key.
-WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation synthetic-generation
-Queue after first drain: 2 rows retained.
-$ bin/fm-wake-drain.sh (resume after simulated interruption before acknowledgement)
-1796957837	1	signal	first.status	signal: first.status
-1796957837	2	signal	second.status	signal: second.status
-OPEN DECISIONS (still open, folded from the durable status logs - not just the latest line):
-first [key=fixture-one] needs-decision: synthetic row one
-second [key=fixture-two] needs-decision: synthetic row two
-OPEN DECISIONS: close one by answering it: bin/fm-send.sh <task> --resolve-key <key> '<answer>'
-OPEN DECISIONS: <key> is the [key=...] printed before the verb; a token inside a note is prose, not a key.
-WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation synthetic-generation
-The second drain presents both original rows again; neither drain consumed them.
-Handling: recorded both presented synthetic rows before acknowledgement.
-$ bin/fm-wake-drain.sh --ack-through 2 --recovery-generation synthetic-generation
-1796957839	3	signal	third.status	signal: third.status
-Only the newer unhandled row remains: acknowledgement consumed exactly the handled prefix.
-1796957839	3	signal	third.status	signal: third.status
-wake annotation: latest wake-EVENT observed at drain, not current state: third.status: needs-decision: [key=fixture-three] newer unhandled row
-OPEN DECISIONS (still open, folded from the durable status logs - not just the latest line):
-first [key=fixture-one] needs-decision: synthetic row one
-second [key=fixture-two] needs-decision: synthetic row two
-third [key=fixture-three] needs-decision: newer unhandled row
-OPEN DECISIONS: close one by answering it: bin/fm-send.sh <task> --resolve-key <key> '<answer>'
-OPEN DECISIONS: <key> is the [key=...] printed before the verb; a token inside a note is prose, not a key.
-WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 3 --recovery-generation synthetic-generation
+FIRST DRAIN (2 rows remain durable):
+<lab-generation>	1	check	alpha	synthetic: handle alpha
+<lab-generation>	2	check	beta	synthetic: handle beta
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 3577.<lab-generation>.BLU2lS
+
+REPEAT DRAIN BEFORE ACK (same 2 rows remain durable):
+<lab-generation>	1	check	alpha	synthetic: handle alpha
+<lab-generation>	2	check	beta	synthetic: handle beta
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 2 --recovery-generation 3577.<lab-generation>.BLU2lS
+
+APPEND GAMMA AFTER PRESENTATION; HANDLE ALPHA/BETA; RUN EXACT PRINTED ACK:
+
+REMAINING ROW: <lab-generation>	3	check	gamma	synthetic: handle gamma
+
+HANDLE GAMMA AND RUN ITS EXACT PRINTED ACK:
+<lab-generation>	3	check	gamma	synthetic: handle gamma
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 3 --recovery-generation 3577.<lab-generation>.BLU2lS
+
+FINAL QUEUE: EMPTY

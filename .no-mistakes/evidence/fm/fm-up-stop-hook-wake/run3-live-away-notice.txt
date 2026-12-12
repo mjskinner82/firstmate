@@ -1,0 +1,10 @@
+Scenario: away-posture notice survives the trim (real supervision host hand-back, real Stop hook).
+Setup: same marked lab home; synthetic away words recorded with bin/fm-afk-contract.sh enter (mode reads: away; no state/.afk, so the hook is not inert); config/supervision-host names a deliberately unavailable synthetic engine so the real host hands the wake back.
+HOOK_EXIT: 2
+--- hook stderr:
+firstmate watcher wake - one supervision event needs a handling turn now.
+check: <lab-home>/state/fixture.check.sh: synthetic fixture row: handle alpha
+supervision-host: no supervision engine runs here: config/supervision-host names 'synthetic-unavailable-engine', which is not a verified supervision engine (verified: claude); this wake is yours
+This wake comes from automatic supervision under the away-posture record, not from the captain: it is not a return, so handle it under the away posture.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+--- away record after the wake: mode=away (retained)

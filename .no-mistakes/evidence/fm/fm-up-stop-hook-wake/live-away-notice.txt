@@ -1,0 +1,8 @@
+Real supervision host with a synthetic unavailable engine configuration; automatic away hand-back keeps the away posture.
+HOOK_EXIT: 2
+firstmate watcher wake - one supervision event needs a handling turn now.
+check: rearm-resurface
+supervision-host: no supervision engine runs here: config/supervision-host names 'synthetic-unavailable-engine', which is not a verified supervision engine (verified: claude); this wake is yours
+This wake comes from automatic supervision under the away-posture record, not from the captain: it is not a return, so handle it under the away posture.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+AWAY_RECORD: retained

@@ -1,0 +1,6 @@
+Real Stop-hook executable under real Claude ancestry; a real recovery-lock holder blocks only the successor startup. No arm or watcher stub.
+HOOK_EXIT: 2
+firstmate watcher wake - one supervision event needs a handling turn now.
+check: rearm-resurface
+The handling successor pid=<lab-process> did not confirm a live watcher (watcher: FAILED - startup lock <lab-home>/state/.watcher-down.lock held by live pid=<lab-process>); this handling turn runs uncovered until the next turn end re-arms.
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.

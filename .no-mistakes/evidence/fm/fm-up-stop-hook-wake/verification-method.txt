@@ -1,47 +1,14 @@
-Executed checks and method
+Validation scope: Stop-hook reminder only, target commit 4a38351dd10a24fa29502151b97e7bc102bd1abf.
+Tools: 2.1.346 (Claude Code), real tmux, real tracked hook registration and scripts.
 
-Baseline (completed exit 0):
-TMPDIR="$PWD/.test-phase/tmp" bash bin/fm-test-run.sh tests/fm-claude-stop-autoarm.test.sh
+Four scenarios, all executed in this run:
+1. Real Claude Stop delivery: ten synthetic check rows; follow the emitted reminder; handle every row once; run exactly the printed acknowledgement; issue no model arm; queue ends empty.
+2. Real local drain boundary: drain two synthetic rows twice before acknowledgement; append a third row; acknowledge only the presented pair; observe the third still queued; handle and acknowledge it.
+3. Real Stop-hook failure notice: under real Claude ancestry, pause the hook after its foreground watcher starts, queue a synthetic wake, let that watcher close, hold the recovery lock with the real lock primitive, then resume. The real successor fails its bounded startup, the lock is released, and exit 2 carries both the uncovered-turn notice and concise reminder.
+4. Real host away notice: record synthetic away words using fm-afk-contract.sh; configure a deliberately unavailable synthetic engine; queue a wake. The real host hands it back; the Stop executable exits 2 with the distinct not-a-return notice, and the away record remains.
 
-Live primary setup (completed exit 0):
-python3 .test-phase/live-setup.py
-- bash bin/fm-lab-home.sh create "$LAB"
-- Copy unmodified bin/ into the lab, link its AGENTS.md to the tracked contract,
-  and initialize a disposable standalone Git root for primary-scope detection.
-- bash bin/fm-lab-home.sh tmux-dir "$LAB"
-- Launch actual claude on tmux -L fm-lab, with a nonzero 120x40 grid.
-- Clear inherited fleet overrides and gate bypasses. FM_HOME selects only the lab.
-- CLI: claude --restricted --tools Bash --allowedTools Bash --strict-mcp-config
-  --settings "$LAB/hooks.json" --model haiku --effort low
-- SessionStart calls the real fm-lock.sh. An asyncRewake Stop hook captures and
-  forwards the unchanged real fm-claude-stop-autoarm.sh result.
-- Give Claude the isolated validation prompt; append synthetic status records.
-- Confirm emitted hook messages, model tool-call order, handled.log, and queue.
-- Inject and restore file permissions only on the disposable watcher copy.
-- Register a synthetic no-output custom check to keep supervision needed without
-  claiming a real worker. Enable the real host and write its away record through
-  fm-afk-contract.sh, then inject an unusable queue row and a synthetic signal.
+Isolation: marked disposable FM_HOME directories inside the worktree. The worktree briefly carried a synthetic valid secondmate marker so its linked checkout could exercise the supported supervisor hook scope; the marker was removed. Claude used its existing login and project hook settings; no credential stores or production fleet were changed. Private tmux sockets were created and removed by fm-lab-home.sh. Each tmux session had a 140-column, 40-row grid. No Herdr session was used.
 
-Independent live durability check (final drive completed exit 0):
-bash .test-phase/drain-live.sh
-- Append two distinct signal records using the actual wake library API.
-- Drain twice without acknowledgement, compare the two stable presented rows,
-  and read back both durable queue rows.
-- Record handling; append a newer third row; execute the printed acknowledgement.
-- Read back exactly the newer unhandled row.
-- An initial fixture comparison incorrectly compared one-time annotations too;
-  it was corrected to compare the queue-row contract and the full scenario reran.
+Commands executed: bash tests/fm-claude-stop-autoarm.test.sh; python3 .wake-validation/run-live.py; python3 .wake-validation/durability.py; python3 .wake-validation/run-notices.py. The temporary drivers ran the executable interfaces named above and were removed after evidence capture. Focused suite exit: 0. Both Claude launches exit: 0; notice driver completion marker observed. Each notice hook exit: 2 as required by the rewake protocol.
 
-Away fixture setup was corrected to include the tracked dispatch-module library
-before the final unknown-scope recovery drive. No product or permanent test file
-was changed.
-
-Teardown (completed exit 0):
-python3 .test-phase/stop-lab.py
-- Unregister custom check; stop only the recorded disposable host and private
-  tmux server; call the real fm-watch-arm.sh --stop for the lab.
-- Verify no processes naming the lab remain; run fm-lab-home.sh teardown.
-
-Evidence is captured stderr, actual model tool calls, and persisted queue state.
-No screenshot: the changed contract is hook stderr delivered to Claude; it has
-no browser layout. Operator desktop contents were not captured.
+Evidence contains allowlisted product output, synthetic fixture results and summarized execution details only. Raw model traces and reasoning were not retained. The actual generated CLI/prompt text is the changed user surface; no graphical interface changed.

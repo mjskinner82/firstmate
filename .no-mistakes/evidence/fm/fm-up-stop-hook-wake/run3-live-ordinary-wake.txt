@@ -1,0 +1,26 @@
+Scenario: ordinary wake through the real Stop hook (run 3 of this gate, target 4a38351d).
+Setup: marked disposable lab home holding a git-archive copy of the target commit; real fm-claude-stop-autoarm.sh, fm-watch-arm.sh, fm-watch.sh, a registered synthetic custom check, and fm-wake-drain.sh. Only the harness ancestor is a bash symlink named claude (session-lock ancestry).
+
+HOOK_EXIT: 2   (exit 2 = asyncRewake delivers stderr to the model)
+--- hook stderr (what the Claude primary receives):
+firstmate watcher wake - one supervision event needs a handling turn now.
+check: <lab-home>/state/fixture.check.sh: synthetic fixture row: handle alpha
+Run bin/fm-wake-drain.sh, handle every row, then run its printed WAKE_ACK_REQUIRED command. Do not run bin/fm-watch-arm.sh after an ordinary wake.
+
+--- following the reminder: bin/fm-wake-drain.sh
+1 synthetic row presented; drain printed:
+WAKE_ACK_REQUIRED: after handling completes run bin/fm-wake-drain.sh --ack-through 1 --recovery-generation <lab-generation>
+--- ran exactly that printed command: exit 0
+queue rows before ack: 1; after ack: 0; .watcher-down: acked:handling:<lab-generation>; re-drain: nothing presented
+
+Byte size of the reminder line (including newline):
+old: 383 B
+new: 147 B
+saved per ordinary wake: 236 B
+
+Old-line -> new-line mapping:
+  'Run bin/fm-wake-drain.sh first'                          -> 'Run bin/fm-wake-drain.sh'
+  'handle the wake'                                         -> 'handle every row'
+  'run its exact WAKE_ACK_REQUIRED --ack-through command'   -> 'run its printed WAKE_ACK_REQUIRED command'
+  'Until that acknowledgement ... durable for re-handling'  -> dropped from the wake; the drain's own WAKE_ACK_REQUIRED line says 'after handling completes', and the queue stayed durable (shown above: 1 row until the ack)
+  'This Stop hook owns watcher continuity ... do NOT run bin/fm-watch-arm.sh after an ordinary wake' -> 'Do not run bin/fm-watch-arm.sh after an ordinary wake.'
